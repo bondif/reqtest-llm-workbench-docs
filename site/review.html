@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Selected cases and human oracle review"><title>Failure analysis · ReqTest docs</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to content</a><div class="shell">
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.1.0</small></span></a>
+<label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
+<div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation"><a class="nav-link" href="index.html">Start here</a>
+<a class="nav-link" href="quickstart.html">Quick start</a>
+<a class="nav-link" href="interface.html">Browser workbench</a>
+<a class="nav-link" href="cli.html">Command line</a>
+<a class="nav-link" href="architecture.html">Architecture</a>
+<a class="nav-link" href="data.html">Data and artifacts</a>
+<a class="nav-link" href="generation.html">Generation methods</a>
+<a class="nav-link" href="measurement.html">Measurement</a>
+<a class="nav-link" href="benchmarks.html">Benchmark adapters</a>
+<a class="nav-link" href="studies.html">Saved studies</a>
+<a class="nav-link active" href="review.html" aria-current="page">Failure analysis</a>
+<a class="nav-link" href="development.html">Development</a>
+<a class="nav-link" href="limitations.html">Limitations</a></nav>
+<div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / FAILURE ANALYSIS</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e7a060ba4cd8bc89adba85430a3bbce698d750d3">Source revision e7a060b ↗</a></header>
+<main id="content" class="content"><h1 id="failure-analysis-and-human-review">Failure analysis and human review<a class="headerlink" href="#failure-analysis-and-human-review" title="Permanent link">&para;</a></h1>
+<p>Aggregate scores hide different reasons for failure. The three examples below were selected <strong>after</strong> inspecting the saved outcomes to illustrate distinct mechanisms. They do not estimate how common those mechanisms are. The source files and checks are indexed in the software repository's <a href="https://github.com/bondif/reqtest-llm-workbench/blob/e7a060ba4cd8bc89adba85430a3bbce698d750d3/results/evidence-analysis.md">evidence analysis</a>.</p>
+<h2 id="case-1-no-extracted-test-code">Case 1: no extracted test code<a class="headerlink" href="#case-1-no-extracted-test-code" title="Permanent link">&para;</a></h2>
+<p>For FastAPI requirement 8, the adapted prompt's run four audit records <code>code_extracted: false</code>. Run six also failed the reference gate for that requirement, while run five passed. The saved empty or failed source is part of the outcome; removing it from a denominator would exaggerate apparent quality. This case is a generation or extraction failure before behavioral checking.</p>
+<h2 id="case-2-a-skipped-suite-counted-as-a-pass">Case 2: a skipped suite counted as a pass<a class="headerlink" href="#case-2-a-skipped-suite-counted-as-a-pass" title="Permanent link">&para;</a></h2>
+<p>The FastAPI contract condition generated only a <code>pytest.mark.skip</code> test for requirement 11. The benchmark records a reference gate pass but zero of two mutants killed. The traceable condition passed and killed both. If a stricter gate requires an executed test, the contract arm's count is 33/40 instead of the saved gate count 34/40. Its fault score does not change because the skipped suite killed no mutants. A researcher should report both the benchmark convention and the stricter executed test count, not silently rewrite history.</p>
+<h2 id="case-3-an-ambiguous-oracle">Case 3: an ambiguous oracle<a class="headerlink" href="#case-3-an-ambiguous-oracle" title="Permanent link">&para;</a></h2>
+<p>For FastAPI requirement 16, the traceable suite asserts HTTP 404 for an unknown account, passes the unchanged service, and detects one of two mutants. The human reference detects both. The surviving mutant changes response detail while retaining status 404. The written requirement specifies the status but does not quote an exact detail value. Whether this mutant is a requirement violation is therefore open to interpretation. Independent reviewers should adjudicate it before treating the missed mutant as a definite oracle error.</p>
+<h2 id="recommended-review-protocol">Recommended review protocol<a class="headerlink" href="#recommended-review-protocol" title="Permanent link">&para;</a></h2>
+<p>Independent review was not available for the released paper draft. A future study can use the built in blinded annotation helpers and a prespecified rubric:</p>
+<ol>
+<li>Freeze the requirement text, generated suite, unchanged service response, and mutant behavior.</li>
+<li>Blind reviewers to the generating condition and any aggregate result.</li>
+<li>Ask separately whether the test executes, asserts the stated behavior, and detects a mutant that clearly violates the requirement.</li>
+<li>Offer an <strong>ambiguous or insufficient information</strong> label instead of forcing a binary decision.</li>
+<li>Record disagreements and resolve them with a third reviewer or a documented consensus rule.</li>
+<li>Publish deidentified ratings, the rubric, and the analysis script when permitted.</li>
+</ol>
+<p>The <code>annotation-template</code> command can prepare blinded outputs; <code>analyze-reviews</code> can summarize ratings and agreement. Neither an automated structural metric nor an LLM judge replaces independent semantic review. Do not calculate a human validation rate from these three purposively selected examples.</p><div class="page-nav"><a href="studies.html">← Saved studies</a><a href="development.html">Development →</a></div></main>
+<footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

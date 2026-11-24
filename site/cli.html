@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Commands and complete example workflows"><title>Command line · ReqTest docs</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to content</a><div class="shell">
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.1.0</small></span></a>
+<label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
+<div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation"><a class="nav-link" href="index.html">Start here</a>
+<a class="nav-link" href="quickstart.html">Quick start</a>
+<a class="nav-link" href="interface.html">Browser workbench</a>
+<a class="nav-link active" href="cli.html" aria-current="page">Command line</a>
+<a class="nav-link" href="architecture.html">Architecture</a>
+<a class="nav-link" href="data.html">Data and artifacts</a>
+<a class="nav-link" href="generation.html">Generation methods</a>
+<a class="nav-link" href="measurement.html">Measurement</a>
+<a class="nav-link" href="benchmarks.html">Benchmark adapters</a>
+<a class="nav-link" href="studies.html">Saved studies</a>
+<a class="nav-link" href="review.html">Failure analysis</a>
+<a class="nav-link" href="development.html">Development</a>
+<a class="nav-link" href="limitations.html">Limitations</a></nav>
+<div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / COMMAND LINE</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e7a060ba4cd8bc89adba85430a3bbce698d750d3">Source revision e7a060b ↗</a></header>
+<main id="content" class="content"><h1 id="command-line">Command line<a class="headerlink" href="#command-line" title="Permanent link">&para;</a></h1>
+<p>The installed commands are <code>reqtest</code> and <code>reqtest-ui</code>. Run <code>reqtest --help</code> or <code>reqtest &lt;command&gt; --help</code> for the exact options of your installed revision. The examples below describe version 0.1.0. Commands are shown from the software repository root, so relative paths resolve there.</p>
+<h2 id="core-workflow">Core workflow<a class="headerlink" href="#core-workflow" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">reqtest inspect data/cache/req2test-demo.json --limit 4
+reqtest split path/to/requirements.jsonl --seed 42 --test-fraction 0.2 --out results/split
+reqtest generate results/split/test.jsonl --strategy traceable \
+  --language java --model openai/gpt-oss-20b \
+  --base-url https://api.groq.com/openai/v1 --limit 20 \
+  --out results/traceable.jsonl
+reqtest evaluate results/traceable.jsonl --out results/traceable.evaluation.json
+</code></pre>
+<p><code>split</code> groups exact duplicates after case folding and whitespace normalization. Keep a retrieval corpus in the training partition and keep evaluation records out of it. <code>generate</code> writes one JSONL row per requirement. <code>evaluate</code> makes no model call.</p>
+<h2 id="paired-comparison">Paired comparison<a class="headerlink" href="#paired-comparison" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">reqtest compare results/basic.evaluation.json \
+  results/traceable.evaluation.json --bootstrap 5000 \
+  --out results/basic-vs-traceable.json
+</code></pre>
+<p>The comparator aligns rows by shared <code>id</code>. It reports <strong>report B minus report A</strong> for each common numeric metric, with a descriptive paired percentile bootstrap interval. Check that the two reports use the same requirement IDs and reference fields. The interval does not correct for repeated prompt selection or multiple metrics.</p>
+<h2 id="benchmark-command">Benchmark command<a class="headerlink" href="#benchmark-command" title="Permanent link">&para;</a></h2>
+<p><code>reqtest benchmark</code> partitions a dataset, selects a holdout, runs requested strategies, and saves per arm outputs and evaluations. The <code>--resume</code> option reuses compatible completed arms. The <code>--retrieval-corpus-size</code> option limits the training examples searched by RAG; zero uses all eligible training records. <code>--limit 0</code> uses all held out requirements. Freeze the seed, sample, model, endpoint, and strategies before generation for a confirmatory comparison.</p>
+<pre><code class="language-bash">reqtest benchmark path/to/requirements.jsonl \
+  --language java --strategies basic traceable rag \
+  --model openai/gpt-oss-20b \
+  --base-url https://api.groq.com/openai/v1 \
+  --limit 40 --seed 42 --out results/study-a
+</code></pre>
+<p>This command requires an inference key. Do not interpret offline structural scores as executable test success.</p>
+<h2 id="human-review-helpers">Human review helpers<a class="headerlink" href="#human-review-helpers" title="Permanent link">&para;</a></h2>
+<p><code>annotation-template</code> combines one or more output files into a blinded review sheet and writes a separate key. <code>analyze-reviews</code> summarizes submitted ratings and agreement. Store the key apart from the reviewers' sheet until ratings are complete. An LLM rating is not a substitute for independent human oracle review.</p>
+<h2 id="executable-api-helpers">Executable API helpers<a class="headerlink" href="#executable-api-helpers" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lint-contract REQUIREMENT SOURCE</code></td>
+<td>Flag obvious mismatches between generated source and an embedded OpenAPI contract. It is a preflight check, not semantic validation.</td>
+</tr>
+<tr>
+<td><code>select-fallback</code></td>
+<td>Choose between saved traceable and contract suites using success on the unchanged service.</td>
+</tr>
+<tr>
+<td><code>select-portfolio</code></td>
+<td>Choose the first reference valid suite from ordered saved RESTestBench runs. Supply <code>--run</code> more than once.</td>
+</tr>
+<tr>
+<td><code>alloy-generate</code></td>
+<td>Produce requirement linked Alloy instance tests from a prepared JSON dataset. It is a separate experimental path.</td>
+</tr>
+</tbody>
+</table>
+<p>Neither selector sees mutant outcomes during selection. This avoids directly choosing a suite because it detects the evaluation mutants. The benchmark adapter and its runner are documented in <a href="benchmarks.html">Benchmark adapters</a>.</p>
+<h2 id="secrets-and-operational-checks">Secrets and operational checks<a class="headerlink" href="#secrets-and-operational-checks" title="Permanent link">&para;</a></h2>
+<p>Prefer the <code>GROQ_API_KEY</code> environment variable over the <code>--api-key</code> option, which can reveal a key in process listings or command history. The CLI offers a bounded inference guard for supported Groq models. Run <code>reqtest budget --help</code> to inspect its operational controls. Keep credentials out of saved artifacts and version control.</p><div class="page-nav"><a href="interface.html">← Browser workbench</a><a href="architecture.html">Architecture →</a></div></main>
+<footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

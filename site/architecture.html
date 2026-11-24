@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Modules, data flow, and extension points"><title>Architecture · ReqTest docs</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to content</a><div class="shell">
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.1.0</small></span></a>
+<label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
+<div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation"><a class="nav-link" href="index.html">Start here</a>
+<a class="nav-link" href="quickstart.html">Quick start</a>
+<a class="nav-link" href="interface.html">Browser workbench</a>
+<a class="nav-link" href="cli.html">Command line</a>
+<a class="nav-link active" href="architecture.html" aria-current="page">Architecture</a>
+<a class="nav-link" href="data.html">Data and artifacts</a>
+<a class="nav-link" href="generation.html">Generation methods</a>
+<a class="nav-link" href="measurement.html">Measurement</a>
+<a class="nav-link" href="benchmarks.html">Benchmark adapters</a>
+<a class="nav-link" href="studies.html">Saved studies</a>
+<a class="nav-link" href="review.html">Failure analysis</a>
+<a class="nav-link" href="development.html">Development</a>
+<a class="nav-link" href="limitations.html">Limitations</a></nav>
+<div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / ARCHITECTURE</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e7a060ba4cd8bc89adba85430a3bbce698d750d3">Source revision e7a060b ↗</a></header>
+<main id="content" class="content"><h1 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h1>
+<p>ReqTest is a Python package with a standard library core. It deliberately separates the model call from data loading, prompt construction, saved artifacts, and scoring. This makes it possible to evaluate old outputs without another call and to inspect which layer produced a failure.</p>
+<pre><code class="language-text">Requirement file
+  → normalization and stable IDs
+  → optional duplicate resistant split
+  → prompt strategy and optional training retrieval
+  → inference endpoint
+  → saved JSONL output and provenance
+  → offline structural report
+  → optional benchmark execution on unchanged service
+  → mutant outcomes and paired analysis
+</code></pre>
+<p>The browser workbench calls the same package commands in local jobs. It does not contain a separate scoring algorithm.</p>
+<h2 id="package-map">Package map<a class="headerlink" href="#package-map" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reqtest.data</code></td>
+<td>Stream JSON, JSONL, CSV, and optional Parquet; normalize requirements; derive IDs; split by normalized text.</td>
+</tr>
+<tr>
+<td><code>reqtest.prompts</code></td>
+<td>Define output schema and build prompts for each condition.</td>
+</tr>
+<tr>
+<td><code>reqtest.retrieval</code></td>
+<td>Lexical BM25 retrieval for the RAG condition.</td>
+</tr>
+<tr>
+<td><code>reqtest.llm</code></td>
+<td>Call an OpenAI compatible chat completions endpoint and record response metadata.</td>
+</tr>
+<tr>
+<td><code>reqtest.generate</code></td>
+<td>Orchestrate per requirement generation, prompt digests, retrieved IDs, and saved rows.</td>
+</tr>
+<tr>
+<td><code>reqtest.metrics</code></td>
+<td>Score structural properties of one generated response.</td>
+</tr>
+<tr>
+<td><code>reqtest.evaluation</code></td>
+<td>Aggregate offline scores, write reports, and compare paired reports.</td>
+</tr>
+<tr>
+<td><code>reqtest.restestbench</code></td>
+<td>Implement the external benchmark's test generator interface.</td>
+</tr>
+<tr>
+<td><code>reqtest.api_contract</code></td>
+<td>Retrieve and lint relevant OpenAPI operations.</td>
+</tr>
+<tr>
+<td><code>reqtest.fallback</code></td>
+<td>Select previously generated suites using reference service results only.</td>
+</tr>
+<tr>
+<td><code>reqtest.human</code></td>
+<td>Prepare blinded human review sheets and analyze ratings.</td>
+</tr>
+<tr>
+<td><code>reqtest.alloy</code></td>
+<td>Validate and generate Alloy instance test artifacts.</td>
+</tr>
+<tr>
+<td><code>reqtest.ui</code> and <code>reqtest.web</code></td>
+<td>Serve the local application and handle Requirements, Generate, and Evaluation interactions.</td>
+</tr>
+<tr>
+<td><code>reqtest.cli</code></td>
+<td>Parse command line options and coordinate workflows.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="boundaries-between-components">Boundaries between components<a class="headerlink" href="#boundaries-between-components" title="Permanent link">&para;</a></h2>
+<p>The data loader requires only a nonempty requirement string. It preserves additional source fields so that the evaluator can use a dataset reference test when available. The prompt layer receives the requirement, ID, target language, strategy, and optional retrieval examples. The inference layer returns raw text and metadata. A generation record stores these without silently replacing a failed response with a fabricated test.</p>
+<p>The offline evaluator parses the raw response and records warnings. It can extract JSON wrapped in surrounding text, but records that fallback as a warning. This layer checks schema and lexical properties only. Behavioral claims require a separate executable benchmark runner and a defined reference service. The RESTestBench adapter is intentionally an integration boundary: its external runner owns service setup, test execution, and mutant application.</p>
+<h2 id="reliability-and-provenance">Reliability and provenance<a class="headerlink" href="#reliability-and-provenance" title="Permanent link">&para;</a></h2>
+<p>Saved outputs contain the prompt digest and retrieved example IDs; benchmark studies also retain input identities, model settings, generated test source, execution logs, and analysis files. The evidence matrix script hashes twelve source files and checks cross file counts. These records support an audit of the reported result, but do not make model generation bit reproducible. Even with the same nominal settings, provider output can vary.</p>
+<p>When a strict JSON schema request is rejected by the provider, the generation path can retry once in JSON object mode and then once with an unconstrained response format for the specific validation error. Metadata records the fallback mode. The offline evaluator still validates the returned content independently. This behavior prevents a provider formatting failure from being mistaken for a successful structured result.</p>
+<h2 id="extension-points">Extension points<a class="headerlink" href="#extension-points" title="Permanent link">&para;</a></h2>
+<p>New datasets can be normalized into records with <code>id</code>, <code>requirement</code>, and optional reference fields. New prompt conditions should preserve condition labels, raw outputs, and prompt digests. New benchmark adapters should expose the unchanged service gate and per requirement fault set explicitly. Avoid changing scoring denominators without a new protocol and report schema; otherwise results from different studies can appear comparable when they are not.</p><div class="page-nav"><a href="cli.html">← Command line</a><a href="data.html">Data and artifacts →</a></div></main>
+<footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Requirements, Generate, and Evaluation views"><title>Browser workbench · ReqTest docs</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to content</a><div class="shell">
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.1.0</small></span></a>
+<label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
+<div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation"><a class="nav-link" href="index.html">Start here</a>
+<a class="nav-link" href="quickstart.html">Quick start</a>
+<a class="nav-link active" href="interface.html" aria-current="page">Browser workbench</a>
+<a class="nav-link" href="cli.html">Command line</a>
+<a class="nav-link" href="architecture.html">Architecture</a>
+<a class="nav-link" href="data.html">Data and artifacts</a>
+<a class="nav-link" href="generation.html">Generation methods</a>
+<a class="nav-link" href="measurement.html">Measurement</a>
+<a class="nav-link" href="benchmarks.html">Benchmark adapters</a>
+<a class="nav-link" href="studies.html">Saved studies</a>
+<a class="nav-link" href="review.html">Failure analysis</a>
+<a class="nav-link" href="development.html">Development</a>
+<a class="nav-link" href="limitations.html">Limitations</a></nav>
+<div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / BROWSER WORKBENCH</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e7a060ba4cd8bc89adba85430a3bbce698d750d3">Source revision e7a060b ↗</a></header>
+<main id="content" class="content"><h1 id="browser-workbench">Browser workbench<a class="headerlink" href="#browser-workbench" title="Permanent link">&para;</a></h1>
+<p>The local UI is a thin layer over the same package and saved files used by the CLI. Start it with <code>reqtest-ui</code>. It serves static assets and local API routes through Python's standard library HTTP server; the default address is <code>http://127.0.0.1:8765</code>. The application is intended for local research use. Do not expose its server to an untrusted network.</p>
+<h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
+<p>The Requirements view lists local datasets accepted by the UI, allows text search, and shows the selected record without editing the source. A bundled four record synthetic dataset makes the view usable immediately. A record needs a nonempty <code>requirement</code> or <code>requirements</code> field. The loader preserves other fields and derives an ID if one is missing.</p>
+<p><img alt="ReqTest Requirements view" src="images/requirements.png" /></p>
+<p>The view is a record browser, not a test quality score. Use the original dataset and protocol when studying a public benchmark; the synthetic fixture is only a demonstration.</p>
+<h2 id="generate">Generate<a class="headerlink" href="#generate" title="Permanent link">&para;</a></h2>
+<p>The Generate view chooses a dataset, prompt strategy, target language, Groq model, and a bounded number of requirements. For RAG, it also asks for a separate retrieval corpus. The form starts a local background job and writes a JSONL output under the software repository's results area. The resulting artifact can be opened for inspection or sent to Evaluation.</p>
+<p><img alt="ReqTest Generate view" src="images/generate.jpg" /></p>
+<p>The view is shown with the synthetic fixture and a one requirement setting. No inference was started for this screenshot. Generated assertions require review and, for executable claims, execution on the unchanged service before mutation testing.</p>
+<h2 id="evaluation">Evaluation<a class="headerlink" href="#evaluation" title="Permanent link">&para;</a></h2>
+<p>The Evaluation view lists saved JSONL outputs and existing reports. <strong>Run evaluation</strong> scores a selected output file offline; <strong>View report</strong> opens a saved report with summary cards and per item rows. A comparison panel accepts two reports and computes paired differences over shared requirement IDs. The interface presents schema validity, assertion presence, identifier trace, evidence support, and reference token overlap as structural metrics.</p>
+<p><img alt="ReqTest Evaluation view" src="images/evaluation.jpg" /></p>
+<p>The image shows a previously saved Req2Test report. It is not a RESTestBench execution result. An identifier trace of 100% means the generated IDs match the input IDs; it does not prove semantic coverage of the requirement. Read <a href="measurement.html">measurement</a> for metric definitions.</p>
+<h2 id="local-jobs-and-files">Local jobs and files<a class="headerlink" href="#local-jobs-and-files" title="Permanent link">&para;</a></h2>
+<p>Generation and evaluation jobs write output files in the software checkout. The UI reports job state, and saved results remain inspectable after the browser closes. The browser never needs a remote application account. The Python process needs filesystem access to the selected source and destination files. The server checks paths against the workspace and limits request size; those checks are not a substitute for network isolation.</p>
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No dataset appears</td>
+<td>Put a supported file in the software checkout and refresh the list. Confirm the file contains requirement records.</td>
+</tr>
+<tr>
+<td>Generation refuses to start</td>
+<td>Confirm <code>GROQ_API_KEY</code> is set in the <strong>server process</strong> environment and a supported model is selected.</td>
+</tr>
+<tr>
+<td>RAG run is rejected</td>
+<td>Select a retrieval file containing only allowed training examples.</td>
+</tr>
+<tr>
+<td>Evaluation report is empty or has zero scores</td>
+<td>Inspect the saved <code>raw_output</code> and <code>warnings</code>; schema failure is different from a behavioral failure.</td>
+</tr>
+<tr>
+<td>Port 8765 is occupied</td>
+<td>Launch <code>reqtest-ui --port 8766</code> and use the address printed by the server.</td>
+</tr>
+</tbody>
+</table><div class="page-nav"><a href="quickstart.html">← Quick start</a><a href="cli.html">Command line →</a></div></main>
+<footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

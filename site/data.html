@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Input formats, output schema, manifests, and provenance"><title>Data and artifacts · ReqTest docs</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to content</a><div class="shell">
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.1.0</small></span></a>
+<label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
+<div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation"><a class="nav-link" href="index.html">Start here</a>
+<a class="nav-link" href="quickstart.html">Quick start</a>
+<a class="nav-link" href="interface.html">Browser workbench</a>
+<a class="nav-link" href="cli.html">Command line</a>
+<a class="nav-link" href="architecture.html">Architecture</a>
+<a class="nav-link active" href="data.html" aria-current="page">Data and artifacts</a>
+<a class="nav-link" href="generation.html">Generation methods</a>
+<a class="nav-link" href="measurement.html">Measurement</a>
+<a class="nav-link" href="benchmarks.html">Benchmark adapters</a>
+<a class="nav-link" href="studies.html">Saved studies</a>
+<a class="nav-link" href="review.html">Failure analysis</a>
+<a class="nav-link" href="development.html">Development</a>
+<a class="nav-link" href="limitations.html">Limitations</a></nav>
+<div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / DATA AND ARTIFACTS</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e7a060ba4cd8bc89adba85430a3bbce698d750d3">Source revision e7a060b ↗</a></header>
+<main id="content" class="content"><h1 id="data-and-artifacts">Data and artifacts<a class="headerlink" href="#data-and-artifacts" title="Permanent link">&para;</a></h1>
+<p>ReqTest keeps input records, model outputs, offline reports, and executable benchmark artifacts separate. This page gives minimal schemas and the provenance checks needed to interpret them. Paths below are relative to the <strong>software repository</strong>.</p>
+<h2 id="requirement-inputs">Requirement inputs<a class="headerlink" href="#requirement-inputs" title="Permanent link">&para;</a></h2>
+<p>The loader accepts <code>.jsonl</code>, <code>.ndjson</code>, <code>.json</code>, <code>.csv</code>, and optionally <code>.parquet</code> or <code>.pq</code>. JSON may be a list or an object with a <code>data</code> list. Every usable row needs a nonempty <code>requirement</code> field; <code>requirements</code> is accepted as an alias. An <code>id</code> is retained if present. Otherwise, a short SHA 256 digest of the requirement and row position supplies one. Other fields are preserved.</p>
+<pre><code class="language-json">{&quot;id&quot;:&quot;R-17&quot;,&quot;requirement&quot;:&quot;Deleting an unknown task returns status 404.&quot;,&quot;reference_test&quot;:&quot;...&quot;}
+</code></pre>
+<p>For Req2Test reference overlap, the loader looks for language specific fields: <code>unittest_java</code>, <code>unittest_php</code>, <code>unittest_js</code>, or <code>unittest_csharp</code>; it falls back to <code>reference_test</code>. The target languages are Java, PHP, TypeScript, and C#. The reference test is used for a lexical proxy, not as proof that generated code is correct.</p>
+<h2 id="split-behavior-and-leakage">Split behavior and leakage<a class="headerlink" href="#split-behavior-and-leakage" title="Permanent link">&para;</a></h2>
+<p>The split hashes a case folded, whitespace normalized requirement together with a seed. Exact normalized duplicates stay in the same partition. This guards against one simple form of leakage, but it does not identify semantically equivalent paraphrases. Before using RAG, inspect the training corpus for repeated intents, copied reference tests, or near duplicates of the evaluation set. A saved holdout identity and corpus digest are needed to make a comparison reviewable.</p>
+<h2 id="generation-jsonl">Generation JSONL<a class="headerlink" href="#generation-jsonl" title="Permanent link">&para;</a></h2>
+<p>Each line in a generation file is one JSON object. The main fields are:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>, <code>requirement</code></td>
+<td>Input identity and text.</td>
+</tr>
+<tr>
+<td><code>language</code>, <code>strategy</code></td>
+<td>Requested generation condition.</td>
+</tr>
+<tr>
+<td><code>raw_output</code></td>
+<td>Unedited model response string.</td>
+</tr>
+<tr>
+<td><code>reference_test</code></td>
+<td>Dataset reference when available.</td>
+</tr>
+<tr>
+<td><code>meta</code></td>
+<td>Provider response metadata, token usage, latency, and retry details when present.</td>
+</tr>
+<tr>
+<td><code>retrieved_ids</code></td>
+<td>IDs of retrieval examples supplied to the prompt.</td>
+</tr>
+<tr>
+<td><code>prompt_sha256</code></td>
+<td>Digest of the exact constructed prompt.</td>
+</tr>
+</tbody>
+</table>
+<p>The intended <code>raw_output</code> JSON has <code>requirement_id</code>, <code>generated_test_code</code>, <code>test_cases</code>, and <code>assumptions</code>. Each test case should carry its own requirement ID, name, scenario, preconditions, steps, expected result, assertion, and evidence. The schema does not guarantee that an assertion is correct or executable.</p>
+<h2 id="offline-report">Offline report<a class="headerlink" href="#offline-report" title="Permanent link">&para;</a></h2>
+<p><code>reqtest evaluate</code> writes a JSON object with <code>schema_version</code>, <code>created_utc</code>, <code>metadata</code>, <code>summary</code>, <code>items</code>, and <code>metric_notes</code>. Every <code>items</code> entry contains the original generation row plus its <code>metrics</code>. The summary is an arithmetic mean over items, including invalid outputs as zero for the affected measures. Keep the raw JSONL file when sharing the report; a summary alone cannot explain why a case failed.</p>
+<p><code>reqtest compare</code> aligns reports by shared item IDs. It computes metric differences as <strong>B minus A</strong> and resamples paired IDs. Do not compare reports whose IDs refer to different requirements, even if the string IDs happen to match.</p>
+<h2 id="executable-study-artifacts">Executable study artifacts<a class="headerlink" href="#executable-study-artifacts" title="Permanent link">&para;</a></h2>
+<p>The RESTestBench studies preserve generated pytest files, unchanged service validation, mutant outcomes, and comparison summaries. RAITG studies preserve suites and per requirement metrics. Their score denominators differ, and they are not interchangeable with offline structural reports. The <a href="studies.html">study map</a> links the specific protocols and results. The <a href="review.html">failure analysis</a> traces three cases to saved source and outcome files.</p>
+<h2 id="provenance-checklist">Provenance checklist<a class="headerlink" href="#provenance-checklist" title="Permanent link">&para;</a></h2>
+<p>For a new study, retain the software commit, source dataset revision or digest, exact requirement IDs, train and evaluation split, model identifier, endpoint, temperature, prompt digest, generated source, execution environment, benchmark revision, mutant manifest, and analysis script. Report exclusions and protocol changes with dates and reasons. Avoid putting API keys or local credentials in any saved artifact.</p><div class="page-nav"><a href="architecture.html">← Architecture</a><a href="generation.html">Generation methods →</a></div></main>
+<footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

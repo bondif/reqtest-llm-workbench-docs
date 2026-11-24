@@ -1,0 +1,43 @@
+# Development and maintenance
+
+This page is for maintainers of ReqTest and the separate documentation repository. The software and docs have different release cycles. Keep claims synchronized with the software commit cited at the top of every page.
+
+## Software checkout
+
+Use Python 3.10 or newer. Install the software in editable mode with the development extra, then run the relevant checks:
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest -q
+python -m reqtest --help
+python evaluation/build_evidence_matrix.py --check
+```
+
+At the documentation baseline, the package suite completed with 110 passed and 6 skipped tests. The skips include tests requiring external benchmark checkouts. A local test count is a build check, not a claim of full benchmark reproducibility.
+
+## Code organization and change discipline
+
+The `reqtest/` package owns implementation; `tests/` covers core and UI behaviors; `evaluation/` stores protocols and analysis scripts; `results/` stores selected saved outcomes; `integrations/` stores benchmark wrappers. If a generated output schema changes, update the prompt schema, the offline evaluator, the JSONL guide, and tests together. If a study metric changes, retain the original report, document the correction and its denominator, and rebuild the evidence matrix. Do not overwrite a protocol after seeing outcomes without recording the amendment.
+
+For a new adapter, test path validation, reference service execution, skip handling, timeout behavior, mutant isolation, and missing artifact detection. Include a small example where the mutant violates the requirement unambiguously. Keep model calls out of ordinary unit tests; use saved fixtures or a fake inference client.
+
+## Documentation source
+
+The docs source is in `content/*.md`. `build.py` renders each chapter through the pinned Python Markdown package and writes dependency free HTML to `site/`. Shared styling and search behavior live in `assets/`. The committed `site/` directory is a reviewable snapshot and the same output used by GitHub Pages.
+
+```bash
+python -m pip install -r requirements.txt
+python build.py
+python build.py --check
+python -m http.server 8000 --directory site
+```
+
+Open `http://127.0.0.1:8000` to inspect navigation, code blocks, tables, and screenshots. The builder verifies local links and checks that generated files match the sources. Search is client side and uses a generated JSON index; it does not transmit queries to a server.
+
+## GitHub Pages release
+
+This documentation repository has its own Git history. Create its GitHub remote when ready, push `main`, and choose **GitHub Actions** as the Pages build source in repository settings. `.github/workflows/pages.yml` installs the pinned renderer, builds the static site, and deploys `site/`. Relative links work under a project path, so no final URL is needed in source. After deployment, verify the live Pages URL and then add it to the software README and the manuscript. Those cross repository updates are intentionally deferred until the URL exists.
+
+## Content review checklist
+
+Confirm every command against `reqtest --help` at the pinned software revision. Check that screenshots still represent the current UI. Verify citations and study numbers against saved artifacts, not only prose summaries. Keep the limitation that structural and executable results come from different corpora visible near any summary table. Do not include API keys, local user paths, raw private data, or the paper source in this documentation repository.

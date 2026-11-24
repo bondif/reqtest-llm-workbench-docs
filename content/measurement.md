@@ -1,0 +1,37 @@
+# Measurement
+
+ReqTest separates **structure**, **reference service execution**, and **fault detection**. A number from one level should not be silently described as another. The saved Req2Test structural runs and RESTestBench or RAITG executable runs use different corpora, so the released data do not support a single transition rate through all three levels.
+
+## Structural measures
+
+The offline evaluator records whether the model response is parseable JSON, whether the expected top level fields exist and generated code is nonempty, the fraction of test cases with all required fields, whether IDs match, the fraction of nonempty assertion fields, and lexical evidence support. `reference_token_f1` measures token overlap between generated source and a dataset reference test. These are transparent proxies: a copied ID, nonempty assertion, or shared token may coexist with an incorrect test oracle. A zero can also reflect formatting failure rather than behavioral failure.
+
+## Reference gate and mutants
+
+For requirement `i` and condition `c`, let `v(i,c)` be one if the benchmark records success on the unchanged service, and zero otherwise. Let `M(i)` be the study's mutant set and `k(i,m,c)` be one if the generated suite detects mutant `m` after subtracting failures already present on the unchanged service. The effective requirement score is:
+
+```text
+s(i,c) = v(i,c) × [sum over m in M(i) of k(i,m,c)] / |M(i)|
+```
+
+An invalid suite therefore scores zero rather than disappearing from the denominator. The reference gate is a necessary screening step, but it is not sufficient evidence of meaningful execution: one saved FastAPI suite was marked `pytest.skip` and the benchmark still recorded a pass. A stricter executable gate should require at least one test and assertion to run.
+
+## Service aggregation
+
+For service `a`, let `R(a)` be its requirements and let `A` be the service set. A study that gives every service equal weight reports:
+
+```text
+S(c) = (1 / |A|) × sum over a in A [ (1 / |R(a)|) × sum over i in R(a) s(i,c) ]
+```
+
+This can be factored into `p(a,c) × q(a,c)` within each service, where `p` is the reference gate rate and `q` is the mean mutant kill fraction among gate passes. The decomposition helps locate whether the observed loss is mainly before or after the gate. For the repeated FastAPI comparison, ReqTest had a 92.5% gate rate and a 97.3% conditional mean, yielding a 90.0% effective score.
+
+RESTestBench requirement mutants and the RAITG frozen service mutant sets use different denominators. Raw mutants killed, requirement weighted kill fractions, and equal service scores must be labeled separately. A percentage from one study is not an effect estimate for another.
+
+## Uncertainty and comparison
+
+The saved analyses resample requirement IDs as pairs so that both conditions for an ID stay together. A service level aggregate can resample within each service before giving services equal weight. The repeated FastAPI prompt analysis additionally resamples three generation runs; with only three runs on one service, its interval is exploratory. An interval containing zero does not prove equivalence. Post hoc selection, protocol differences, and multiple outcomes limit causal interpretation.
+
+## Oracle validity
+
+A killed mutant is useful evidence only when the mutant violates the requirement as written. An unchanged service pass is useful only when the suite actually executes a meaningful assertion. Independent human review should inspect the requirement, generated assertion, unchanged service behavior, and mutant behavior while blind to the condition label. The [failure analysis](review.md) gives three selected cases that motivate this review.

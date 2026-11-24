@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="RESTestBench and RAITG integration boundaries"><title>Benchmark adapters · ReqTest docs</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to content</a><div class="shell">
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.1.0</small></span></a>
+<label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
+<div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation"><a class="nav-link" href="index.html">Start here</a>
+<a class="nav-link" href="quickstart.html">Quick start</a>
+<a class="nav-link" href="interface.html">Browser workbench</a>
+<a class="nav-link" href="cli.html">Command line</a>
+<a class="nav-link" href="architecture.html">Architecture</a>
+<a class="nav-link" href="data.html">Data and artifacts</a>
+<a class="nav-link" href="generation.html">Generation methods</a>
+<a class="nav-link" href="measurement.html">Measurement</a>
+<a class="nav-link active" href="benchmarks.html" aria-current="page">Benchmark adapters</a>
+<a class="nav-link" href="studies.html">Saved studies</a>
+<a class="nav-link" href="review.html">Failure analysis</a>
+<a class="nav-link" href="development.html">Development</a>
+<a class="nav-link" href="limitations.html">Limitations</a></nav>
+<div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / BENCHMARK ADAPTERS</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e7a060ba4cd8bc89adba85430a3bbce698d750d3">Source revision e7a060b ↗</a></header>
+<main id="content" class="content"><h1 id="benchmark-adapters">Benchmark adapters<a class="headerlink" href="#benchmark-adapters" title="Permanent link">&para;</a></h1>
+<p>Executable API experiments need a running service, a known correct version, and a defined fault set. ReqTest's general JSON specification evaluator does not provide those. The benchmark adapters connect generated pytest suites to external execution environments. Their outputs belong to separate protocols and must not be pooled with offline Req2Test metrics.</p>
+<h2 id="restestbench-interface">RESTestBench interface<a class="headerlink" href="#restestbench-interface" title="Permanent link">&para;</a></h2>
+<p>The ReqTest adapter implements RESTestBench's noninteractive Python test generator interface. The upstream runner imports a shim from its <code>tools/</code> directory, supplies a requirement and service context, and expects a generated pytest file. ReqTest can use requirement text, an OpenAPI description, and an API base address. The benchmark first tests the suite against the original service, then against requirement specific mutants. The <a href="https://github.com/bondif/reqtest-llm-workbench/blob/e7a060ba4cd8bc89adba85430a3bbce698d750d3/integrations/restestbench/README.md">adapter instructions</a> name the exact shim and patch files.</p>
+<p>The integration requires an upstream RESTestBench checkout, its service dependencies, and Docker. Install ReqTest in the benchmark's Python environment and copy <code>integrations/restestbench/reqtest_adapter.py</code> to the upstream <code>tools/</code> directory. Apply the included timeout patch to the pinned upstream revision before long execution runs; it connects the runner's configured timeout to child processes and prevents orphan pytest processes from contaminating later mutants. Keep the patch and benchmark revision in the run record.</p>
+<h2 id="fail-closed-validation">Fail closed validation<a class="headerlink" href="#fail-closed-validation" title="Permanent link">&para;</a></h2>
+<p>The upstream runner can return exit code zero even when a service was skipped and no result manifest was produced. The ReqTest integration includes <code>integrations/restestbench/check_run.py</code> to require nonempty generation, execution, and evaluation artifacts for each expected service. Run this checker before analyzing the results. A missing or empty output is a failed evaluation, irrespective of the process exit code.</p>
+<p>The reference gate as saved by the benchmark can count a skipped suite. In the FastAPI contract extension, requirement 11 has only a skipped pytest test yet is recorded as a gate pass. The <a href="review.html">failure analysis</a> explains how the stricter executed test interpretation changes the count. This is a reason to retain raw test source and pytest outcomes rather than relying only on a summary.</p>
+<h2 id="raitg-boundary">RAITG boundary<a class="headerlink" href="#raitg-boundary" title="Permanent link">&para;</a></h2>
+<p>The RAITG comparison uses four services, 172 requirements, and 293 frozen mutants in its saved protocol. ReqTest and a fresh source grounded prompt used the same model for one comparison. Published RAITG artifacts used a different model, so they provide contextual evidence rather than an isolated method comparison. The score gives each service equal weight and uses that study's frozen mutant denominator. The <a href="https://github.com/bondif/reqtest-llm-workbench/blob/e7a060ba4cd8bc89adba85430a3bbce698d750d3/evaluation/RAITG_120B_FOUR_SERVICE_PROTOCOL.md">four service protocol</a> records the bridge and scoring details.</p>
+<h2 id="designing-a-new-executable-comparison">Designing a new executable comparison<a class="headerlink" href="#designing-a-new-executable-comparison" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Pin the upstream benchmark commit, service versions, requirement IDs, and mutant manifest.</li>
+<li>Freeze the prompt conditions, model, endpoint, temperature, output limit, and sample rule before generation.</li>
+<li>Save generated source for every requirement, including empty or failed outputs.</li>
+<li>Run the unchanged service first; record which pytest tests actually executed and which were skipped.</li>
+<li>Run mutants only for suites that pass the defined gate, while retaining invalid suites as zero in the final score.</li>
+<li>Inspect a stratified sample of mutant oracles independently of condition labels.</li>
+<li>Report per requirement outcomes, raw mutant counts, requirement weighted scores, uncertainty, exclusions, and deviations.</li>
+</ol>
+<p>If a service needs a bridge or local patch, name it and test it separately. Do not describe a local prompt adaptation as a replication of the full original system unless all material components were included.</p><div class="page-nav"><a href="measurement.html">← Measurement</a><a href="studies.html">Saved studies →</a></div></main>
+<footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

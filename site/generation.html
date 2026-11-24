@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Prompt strategies, retrieval, and inference settings"><title>Generation methods · ReqTest docs</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to content</a><div class="shell">
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.1.0</small></span></a>
+<label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
+<div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation"><a class="nav-link" href="index.html">Start here</a>
+<a class="nav-link" href="quickstart.html">Quick start</a>
+<a class="nav-link" href="interface.html">Browser workbench</a>
+<a class="nav-link" href="cli.html">Command line</a>
+<a class="nav-link" href="architecture.html">Architecture</a>
+<a class="nav-link" href="data.html">Data and artifacts</a>
+<a class="nav-link active" href="generation.html" aria-current="page">Generation methods</a>
+<a class="nav-link" href="measurement.html">Measurement</a>
+<a class="nav-link" href="benchmarks.html">Benchmark adapters</a>
+<a class="nav-link" href="studies.html">Saved studies</a>
+<a class="nav-link" href="review.html">Failure analysis</a>
+<a class="nav-link" href="development.html">Development</a>
+<a class="nav-link" href="limitations.html">Limitations</a></nav>
+<div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / GENERATION METHODS</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e7a060ba4cd8bc89adba85430a3bbce698d750d3">Source revision e7a060b ↗</a></header>
+<main id="content" class="content"><h1 id="generation-methods">Generation methods<a class="headerlink" href="#generation-methods" title="Permanent link">&para;</a></h1>
+<p>ReqTest uses existing model inference. It does not fine tune a model, alter weights, or claim a new generation algorithm. The research value lies in running named conditions on the same inputs and preserving what each condition produced. The selected strategy is recorded in every output row.</p>
+<h2 id="conditions">Conditions<a class="headerlink" href="#conditions" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Prompt information and intent</th>
+<th>Important boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>basic</code></td>
+<td>Requirement and output schema with minimal added guidance.</td>
+<td>A useful local baseline, not an external system.</td>
+</tr>
+<tr>
+<td><code>traceable</code></td>
+<td>Requests explicit requirement IDs and evidence tied to the source text.</td>
+<td>Matching IDs do not establish semantic traceability.</td>
+</tr>
+<tr>
+<td><code>cot</code></td>
+<td>Instructs the model to reason internally and return only the final artifact.</td>
+<td>Internal reasoning is not saved as evidence.</td>
+</tr>
+<tr>
+<td><code>rag</code></td>
+<td>Retrieves training examples with BM25 and adds them to the prompt.</td>
+<td>The corpus must exclude evaluation records and their references.</td>
+</tr>
+<tr>
+<td><code>contract</code></td>
+<td>Uses available API contract context for executable test generation.</td>
+<td>A contract match does not imply a correct oracle.</td>
+</tr>
+<tr>
+<td><code>ghl</code></td>
+<td>Uses a separate technique planning call before final generation.</td>
+<td>It has a different call structure from a single prompt condition.</td>
+</tr>
+</tbody>
+</table>
+<p>The output schema includes a source requirement ID, generated code, test cases, and assumptions. A test case carries a scenario, steps, expected result, assertion, and evidence text. The generator requests structured JSON when supported and records formatting fallbacks. The saved <code>raw_output</code> remains available for inspection when parsing fails.</p>
+<h2 id="retrieval-design">Retrieval design<a class="headerlink" href="#retrieval-design" title="Permanent link">&para;</a></h2>
+<p>The RAG condition uses lexical BM25 retrieval over a supplied corpus and selects three examples for a requirement. It records their IDs in <code>retrieved_ids</code>. For a controlled study, create the train and evaluation partitions first, then build the corpus only from training records. The held out requirement or its reference test must not appear in the retrieved context. The hash split groups identical normalized strings; inspect paraphrases separately.</p>
+<h2 id="inference-settings">Inference settings<a class="headerlink" href="#inference-settings" title="Permanent link">&para;</a></h2>
+<p>The command line accepts a model identifier, endpoint, temperature, sample limit, and maximum completion tokens. The UI exposes the two supported Groq model choices used in the project. The API key is read from <code>GROQ_API_KEY</code> when present. Keep the key in the process environment and never in version control. Use a fixed setting across arms when the goal is to isolate the prompt condition. Report every retry, partial output, and failure rather than silently replacing it.</p>
+<h2 id="from-specification-to-executable-test">From specification to executable test<a class="headerlink" href="#from-specification-to-executable-test" title="Permanent link">&para;</a></h2>
+<p>The general generation command produces a structured test specification with a generated code field. The RESTestBench adapter is a separate path that writes pytest source for a service requirement and optional OpenAPI description. The external benchmark then runs the file against the original service and requirement specific mutants. It is a mistake to read a high structural score from the first path as proof that a pytest file from the second path will execute or detect faults.</p>
+<h2 id="baseline-adaptations">Baseline adaptations<a class="headerlink" href="#baseline-adaptations" title="Permanent link">&para;</a></h2>
+<p>The FastAPI comparison adapts APITestGenie's public prompt to the local single generation protocol. It omits APITestGenie's full retrieval workflow, so it is a prompt comparison, not a complete system comparison. The RAITG comparison includes fresh prompt adaptations and published artifacts with different model provenance. Keep those distinctions in captions and summaries. The <a href="studies.html">saved studies</a> page gives the observed outcomes and protocol links.</p><div class="page-nav"><a href="data.html">← Data and artifacts</a><a href="measurement.html">Measurement →</a></div></main>
+<footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

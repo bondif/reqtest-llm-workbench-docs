@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Purpose, scope, and a route through the documentation"><title>Start here · ReqTest docs</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to content</a><div class="shell">
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.1.0</small></span></a>
+<label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
+<div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation"><a class="nav-link active" href="index.html" aria-current="page">Start here</a>
+<a class="nav-link" href="quickstart.html">Quick start</a>
+<a class="nav-link" href="interface.html">Browser workbench</a>
+<a class="nav-link" href="cli.html">Command line</a>
+<a class="nav-link" href="architecture.html">Architecture</a>
+<a class="nav-link" href="data.html">Data and artifacts</a>
+<a class="nav-link" href="generation.html">Generation methods</a>
+<a class="nav-link" href="measurement.html">Measurement</a>
+<a class="nav-link" href="benchmarks.html">Benchmark adapters</a>
+<a class="nav-link" href="studies.html">Saved studies</a>
+<a class="nav-link" href="review.html">Failure analysis</a>
+<a class="nav-link" href="development.html">Development</a>
+<a class="nav-link" href="limitations.html">Limitations</a></nav>
+<div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / START HERE</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e7a060ba4cd8bc89adba85430a3bbce698d750d3">Source revision e7a060b ↗</a></header>
+<main id="content" class="content"><h1 id="reqtest-documentation">ReqTest documentation<a class="headerlink" href="#reqtest-documentation" title="Permanent link">&para;</a></h1>
+<p>ReqTest is an inference only Python workbench for experiments that turn natural language software requirements into structured test specifications and executable REST API tests. It keeps generation inputs, prompt conditions, outputs, and evaluation records together so that a result can be inspected at the requirement level. The software includes a local browser interface, a command line interface, offline structural evaluation, and adapters for executable benchmarks.</p>
+<p>This guide documents <strong>software version 0.1.0</strong> and the saved evidence package at <a href="https://github.com/bondif/reqtest-llm-workbench/tree/e7a060ba4cd8bc89adba85430a3bbce698d750d3">software commit <code>e7a060b</code></a>. The public docs URL will be added to the software repository and paper after this separate repository is published.</p>
+<h2 id="what-the-workbench-does">What the workbench does<a class="headerlink" href="#what-the-workbench-does" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Loads requirement records from JSON, JSON Lines, CSV, or optionally Parquet.</li>
+<li>Assigns a stable identifier when one is absent and can partition records by normalized requirement text.</li>
+<li>Applies a selected prompt strategy to each requirement through an inference endpoint. Model weights are never trained or modified.</li>
+<li>Saves raw model responses, metadata, prompt digests, and retrieved example identities.</li>
+<li>Scores structural properties offline and supports paired comparisons of reports.</li>
+<li>Runs executable API tests through benchmark adapters against an unchanged service and defined mutants.</li>
+</ol>
+<p>The three evidence levels answer different questions. A structurally valid specification can still assert the wrong behavior. A suite accepted by a benchmark reference gate may not run a meaningful assertion. A mutant kill can be ambiguous when the mutant does not clearly contradict the written requirement. The <a href="measurement.html">measurement guide</a> defines each level and explains the limits.</p>
+<h2 id="choose-a-route">Choose a route<a class="headerlink" href="#choose-a-route" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>You want to…</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Install and inspect a saved run without model access</td>
+<td><a href="quickstart.html">Quick start</a></td>
+</tr>
+<tr>
+<td>Use the local application</td>
+<td><a href="interface.html">Browser workbench</a></td>
+</tr>
+<tr>
+<td>Script generation or evaluation</td>
+<td><a href="cli.html">Command line</a></td>
+</tr>
+<tr>
+<td>Understand files and modules</td>
+<td><a href="architecture.html">Architecture</a> and <a href="data.html">data formats</a></td>
+</tr>
+<tr>
+<td>Compare the published study artifacts</td>
+<td><a href="studies.html">Saved studies</a> and <a href="review.html">failure analysis</a></td>
+</tr>
+<tr>
+<td>Extend the package or docs</td>
+<td><a href="development.html">Development</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="scope-of-the-research-claims">Scope of the research claims<a class="headerlink" href="#scope-of-the-research-claims" title="Permanent link">&para;</a></h2>
+<p>The released comparisons are deliberately mixed. On one fixed FastAPI set, a traceability prompt scored 90.0% on a requirement weighted mutant measure in three repeats, while an adapted prior prompt scored 80.0%, 90.0%, and 85.0%. Other service samples changed the direction of the comparison, and published RAITG artifacts outscored ReqTest on a separate four service study. These findings demonstrate a reproducible measurement workflow; they do not establish a generally superior generation method. The adapted APITestGenie prompt is not its complete retrieval system, and the published RAITG artifacts used a different model. See <a href="studies.html">saved studies</a> before comparing any numbers.</p>
+<h2 id="repository-boundaries">Repository boundaries<a class="headerlink" href="#repository-boundaries" title="Permanent link">&para;</a></h2>
+<p>This docs repository contains the guide source and static site. The <a href="https://github.com/bondif/reqtest-llm-workbench">software repository</a> contains the package, tests, protocols, and selected raw results. The manuscript is maintained separately. Full upstream datasets and third party source checkouts are not redistributed here.</p><div class="page-nav"><span></span><a href="quickstart.html">Quick start →</a></div></main>
+<footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

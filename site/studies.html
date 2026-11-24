@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Reproduction map and mixed outcomes"><title>Saved studies · ReqTest docs</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to content</a><div class="shell">
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.1.0</small></span></a>
+<label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
+<div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation"><a class="nav-link" href="index.html">Start here</a>
+<a class="nav-link" href="quickstart.html">Quick start</a>
+<a class="nav-link" href="interface.html">Browser workbench</a>
+<a class="nav-link" href="cli.html">Command line</a>
+<a class="nav-link" href="architecture.html">Architecture</a>
+<a class="nav-link" href="data.html">Data and artifacts</a>
+<a class="nav-link" href="generation.html">Generation methods</a>
+<a class="nav-link" href="measurement.html">Measurement</a>
+<a class="nav-link" href="benchmarks.html">Benchmark adapters</a>
+<a class="nav-link active" href="studies.html" aria-current="page">Saved studies</a>
+<a class="nav-link" href="review.html">Failure analysis</a>
+<a class="nav-link" href="development.html">Development</a>
+<a class="nav-link" href="limitations.html">Limitations</a></nav>
+<div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / SAVED STUDIES</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e7a060ba4cd8bc89adba85430a3bbce698d750d3">Source revision e7a060b ↗</a></header>
+<main id="content" class="content"><h1 id="saved-studies">Saved studies<a class="headerlink" href="#saved-studies" title="Permanent link">&para;</a></h1>
+<p>The software repository retains protocols, generated artifacts, raw or derived outcomes, and analysis scripts. This page is an index and descriptive summary. Start with the <a href="https://github.com/bondif/reqtest-llm-workbench/blob/e7a060ba4cd8bc89adba85430a3bbce698d750d3/REPRODUCIBILITY.md">reproducibility map</a>, then read each protocol before interpreting a table row. No new inference is needed to inspect the saved files.</p>
+<h2 id="evidence-matrix">Evidence matrix<a class="headerlink" href="#evidence-matrix" title="Permanent link">&para;</a></h2>
+<p>Run the following from the software repository root to reproduce the cross study descriptive matrix:</p>
+<pre><code class="language-bash">python evaluation/build_evidence_matrix.py --check
+</code></pre>
+<p>The command checks the committed <a href="https://github.com/bondif/reqtest-llm-workbench/blob/e7a060ba4cd8bc89adba85430a3bbce698d750d3/results/evidence-matrix.json">machine readable matrix</a> against twelve hashed input files. The accompanying <a href="https://github.com/bondif/reqtest-llm-workbench/blob/e7a060ba4cd8bc89adba85430a3bbce698d750d3/results/evidence-analysis.md">analysis</a> names the selected failure examples and their source files. This is a reanalysis of saved outputs, not a fresh benchmark run.</p>
+<table>
+<thead>
+<tr>
+<th>Study</th>
+<th>ReqTest traceable</th>
+<th>Comparator</th>
+<th>Stronger reference where available</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repeated FastAPI prompt, 40 requirements</td>
+<td>37/40 reference gate, 90.0% effective score in each repeat</td>
+<td>Adapted APITestGenie prompt: 33/40 and 80.0%; 37/40 and 90.0%; 35/40 and 85.0%</td>
+<td>Human tests: 39/40 and 97.5%</td>
+</tr>
+<tr>
+<td>FastAPI contract extension, 40 requirements, 91 listed mutants</td>
+<td>37/40 gate; 83/91 mutants killed</td>
+<td>Contract: 34/40 gate; 70/91 killed</td>
+<td>Human tests: 39/40; 88/91 killed</td>
+</tr>
+<tr>
+<td>NestJS extension, 18 requirements, 39 mutants</td>
+<td>9/18 gate; 16/39 killed</td>
+<td>Contract: 5/18; 12/39 killed</td>
+<td>Not available</td>
+</tr>
+<tr>
+<td>TodoApp extension, 14 requirements, 22 mutants</td>
+<td>11/14 gate; 16/22 killed</td>
+<td>Contract: 12/14; 17/22 killed</td>
+<td>Human tests: 14/14; 22/22 killed</td>
+</tr>
+<tr>
+<td>RAITG four service study, 172 requirements</td>
+<td>37.71% equal service gate; 1.48% effective score</td>
+<td>Fresh same model source context prompt: 0.51% gate; 0.02% score</td>
+<td>Published source context artifacts: 42.29% gate; 3.91% score</td>
+</tr>
+</tbody>
+</table>
+<p>The FastAPI repeated prompt and RAITG rows report effective requirement scores. The three contract extension rows report raw mutant counts. The RAITG percentage weights services equally; its fault denominator differs from RESTestBench. <strong>Do not rank all five rows as though they used one metric or one sample.</strong></p>
+<h2 id="what-the-studies-show">What the studies show<a class="headerlink" href="#what-the-studies-show" title="Permanent link">&para;</a></h2>
+<p>The adapted FastAPI prompt varied across three generations on the same fixed input. Its conditional mutant detection among reference gate passes was near ReqTest's, so variation mainly entered through reference gate success in that sample. The exploratory two stage interval for ReqTest minus the adapted prompt spans approximately −4.2 to +15.0 percentage points. Three generations on one service cannot establish general superiority.</p>
+<p>The contract extension changes direction: it trails traceable on FastAPI and NestJS but slightly leads on TodoApp. All three saved paired bootstrap intervals include zero. The service protocols and sample designs differ. The four service RAITG result places ReqTest below published source context artifacts, while the newly generated same model source context prompt almost never passed the reference gate. Published artifacts and fresh runs differ in model provenance and should not be treated as a controlled method comparison.</p>
+<h2 id="structural-study">Structural study<a class="headerlink" href="#structural-study" title="Permanent link">&para;</a></h2>
+<p>The Req2Test study uses saved Java and PHP generations and offline metrics such as schema validity, ID trace, and lexical reference overlap. Its dataset and artifacts differ from the executable API studies, so no structural to executable conversion rate is available from the released data. The UI screenshot showing 200 requirements is an example of a saved structural report, not fault detection evidence.</p>
+<h2 id="repeating-work-responsibly">Repeating work responsibly<a class="headerlink" href="#repeating-work-responsibly" title="Permanent link">&para;</a></h2>
+<p>The upstream Req2Test corpus is not redistributed in full, and the external benchmark checkouts are not vendored in the software release. Follow the pinned source and protocol instructions. Model generations can differ from the saved response even at temperature zero. A reproduction claim should distinguish between rebuilding the analysis from saved artifacts, rerunning execution on frozen generated tests, and making new inference calls.</p><div class="page-nav"><a href="benchmarks.html">← Benchmark adapters</a><a href="review.html">Failure analysis →</a></div></main>
+<footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

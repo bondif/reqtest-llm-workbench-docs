@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Install ReqTest and inspect saved results without inference"><title>Quick start · ReqTest docs</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to content</a><div class="shell">
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.1.0</small></span></a>
+<label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
+<div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation"><a class="nav-link" href="index.html">Start here</a>
+<a class="nav-link active" href="quickstart.html" aria-current="page">Quick start</a>
+<a class="nav-link" href="interface.html">Browser workbench</a>
+<a class="nav-link" href="cli.html">Command line</a>
+<a class="nav-link" href="architecture.html">Architecture</a>
+<a class="nav-link" href="data.html">Data and artifacts</a>
+<a class="nav-link" href="generation.html">Generation methods</a>
+<a class="nav-link" href="measurement.html">Measurement</a>
+<a class="nav-link" href="benchmarks.html">Benchmark adapters</a>
+<a class="nav-link" href="studies.html">Saved studies</a>
+<a class="nav-link" href="review.html">Failure analysis</a>
+<a class="nav-link" href="development.html">Development</a>
+<a class="nav-link" href="limitations.html">Limitations</a></nav>
+<div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / QUICK START</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e7a060ba4cd8bc89adba85430a3bbce698d750d3">Source revision e7a060b ↗</a></header>
+<main id="content" class="content"><h1 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h1>
+<p>The fastest path is an <strong>offline evaluation</strong> of the small synthetic fixture. It does not call an LLM or require an API key. Use Python 3.10 or newer and start from the <a href="https://github.com/bondif/reqtest-llm-workbench">software repository</a>, not this docs repository. The clone command below works once the software repository is publicly accessible; until then, use the existing local checkout.</p>
+<h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">git clone https://github.com/bondif/reqtest-llm-workbench.git
+cd reqtest-llm-workbench
+python -m pip install -e .
+python -m reqtest --version
+</code></pre>
+<p>To run the package tests, install the optional development extra and execute pytest:</p>
+<pre><code class="language-bash">python -m pip install -e &quot;.[dev]&quot;
+python -m pytest -q
+</code></pre>
+<p>The core package has no mandatory third party Python runtime dependencies. Parquet input needs the optional <code>data</code> extra. Some integration tests require external benchmark checkouts and are skipped when those checkouts are absent.</p>
+<h2 id="inspect-a-requirement-dataset">Inspect a requirement dataset<a class="headerlink" href="#inspect-a-requirement-dataset" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">reqtest inspect data/cache/req2test-demo.json --limit 4
+</code></pre>
+<p>The bundled demo has four original synthetic requirements. It is useful for the UI and command examples, but it is <strong>not</strong> a benchmark sample or evidence of test effectiveness.</p>
+<h2 id="evaluate-a-saved-output">Evaluate a saved output<a class="headerlink" href="#evaluate-a-saved-output" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">reqtest evaluate data/cache/mock_traceable.jsonl --out results/demo.evaluation.json
+</code></pre>
+<p>Open the JSON report to see its <code>summary</code>, per requirement <code>items</code>, and <code>metric_notes</code>. The metrics describe JSON structure, asserted fields, identifier agreement, evidence text overlap, and overlap with a dataset reference test when available. They do not execute generated source.</p>
+<h2 id="open-the-browser-workbench">Open the browser workbench<a class="headerlink" href="#open-the-browser-workbench" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">reqtest-ui
+</code></pre>
+<p>The local address is <code>http://127.0.0.1:8765</code>. Choose <strong>Requirements</strong> to inspect records, <strong>Generate</strong> to configure an inference run, and <strong>Evaluation</strong> to score or view saved outputs. Use <code>reqtest-ui --no-browser</code> when you prefer to open the address manually. The server binds to <code>127.0.0.1</code> by default.</p>
+<h2 id="first-real-generation">First real generation<a class="headerlink" href="#first-real-generation" title="Permanent link">&para;</a></h2>
+<p>Generation uses the configured Groq endpoint and reads <code>GROQ_API_KEY</code> from the environment. Set the variable in your shell without putting the key in a command argument, notebook, or checked in file. Then run a small sample:</p>
+<pre><code class="language-bash">reqtest generate data/cache/req2test-demo.json \
+  --strategy traceable --language java \
+  --model openai/gpt-oss-20b \
+  --base-url https://api.groq.com/openai/v1 \
+  --limit 1 --out results/first-run.jsonl
+reqtest evaluate results/first-run.jsonl --out results/first-run.evaluation.json
+</code></pre>
+<p>Generation is optional for readers who only want to inspect the saved studies. Saved outputs are nondeterministic across calls even with temperature zero. Record the model, prompt digest, input version, and generated artifact when reporting a new run.</p>
+<h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
+<p>Read the <a href="interface.html">browser guide</a> or <a href="cli.html">CLI guide</a> for detailed controls. The <a href="data.html">data guide</a> explains the JSONL record and output schema. The <a href="studies.html">saved study map</a> points to the protocols and raw artifacts used in the paper.</p><div class="page-nav"><a href="index.html">← Start here</a><a href="interface.html">Browser workbench →</a></div></main>
+<footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Structural proxies, reference gates, mutants, and uncertainty"><title>Measurement · ReqTest docs</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to content</a><div class="shell">
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.1.0</small></span></a>
+<label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
+<div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation"><a class="nav-link" href="index.html">Start here</a>
+<a class="nav-link" href="quickstart.html">Quick start</a>
+<a class="nav-link" href="interface.html">Browser workbench</a>
+<a class="nav-link" href="cli.html">Command line</a>
+<a class="nav-link" href="architecture.html">Architecture</a>
+<a class="nav-link" href="data.html">Data and artifacts</a>
+<a class="nav-link" href="generation.html">Generation methods</a>
+<a class="nav-link active" href="measurement.html" aria-current="page">Measurement</a>
+<a class="nav-link" href="benchmarks.html">Benchmark adapters</a>
+<a class="nav-link" href="studies.html">Saved studies</a>
+<a class="nav-link" href="review.html">Failure analysis</a>
+<a class="nav-link" href="development.html">Development</a>
+<a class="nav-link" href="limitations.html">Limitations</a></nav>
+<div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / MEASUREMENT</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e7a060ba4cd8bc89adba85430a3bbce698d750d3">Source revision e7a060b ↗</a></header>
+<main id="content" class="content"><h1 id="measurement">Measurement<a class="headerlink" href="#measurement" title="Permanent link">&para;</a></h1>
+<p>ReqTest separates <strong>structure</strong>, <strong>reference service execution</strong>, and <strong>fault detection</strong>. A number from one level should not be silently described as another. The saved Req2Test structural runs and RESTestBench or RAITG executable runs use different corpora, so the released data do not support a single transition rate through all three levels.</p>
+<h2 id="structural-measures">Structural measures<a class="headerlink" href="#structural-measures" title="Permanent link">&para;</a></h2>
+<p>The offline evaluator records whether the model response is parseable JSON, whether the expected top level fields exist and generated code is nonempty, the fraction of test cases with all required fields, whether IDs match, the fraction of nonempty assertion fields, and lexical evidence support. <code>reference_token_f1</code> measures token overlap between generated source and a dataset reference test. These are transparent proxies: a copied ID, nonempty assertion, or shared token may coexist with an incorrect test oracle. A zero can also reflect formatting failure rather than behavioral failure.</p>
+<h2 id="reference-gate-and-mutants">Reference gate and mutants<a class="headerlink" href="#reference-gate-and-mutants" title="Permanent link">&para;</a></h2>
+<p>For requirement <code>i</code> and condition <code>c</code>, let <code>v(i,c)</code> be one if the benchmark records success on the unchanged service, and zero otherwise. Let <code>M(i)</code> be the study's mutant set and <code>k(i,m,c)</code> be one if the generated suite detects mutant <code>m</code> after subtracting failures already present on the unchanged service. The effective requirement score is:</p>
+<pre><code class="language-text">s(i,c) = v(i,c) × [sum over m in M(i) of k(i,m,c)] / |M(i)|
+</code></pre>
+<p>An invalid suite therefore scores zero rather than disappearing from the denominator. The reference gate is a necessary screening step, but it is not sufficient evidence of meaningful execution: one saved FastAPI suite was marked <code>pytest.skip</code> and the benchmark still recorded a pass. A stricter executable gate should require at least one test and assertion to run.</p>
+<h2 id="service-aggregation">Service aggregation<a class="headerlink" href="#service-aggregation" title="Permanent link">&para;</a></h2>
+<p>For service <code>a</code>, let <code>R(a)</code> be its requirements and let <code>A</code> be the service set. A study that gives every service equal weight reports:</p>
+<pre><code class="language-text">S(c) = (1 / |A|) × sum over a in A [ (1 / |R(a)|) × sum over i in R(a) s(i,c) ]
+</code></pre>
+<p>This can be factored into <code>p(a,c) × q(a,c)</code> within each service, where <code>p</code> is the reference gate rate and <code>q</code> is the mean mutant kill fraction among gate passes. The decomposition helps locate whether the observed loss is mainly before or after the gate. For the repeated FastAPI comparison, ReqTest had a 92.5% gate rate and a 97.3% conditional mean, yielding a 90.0% effective score.</p>
+<p>RESTestBench requirement mutants and the RAITG frozen service mutant sets use different denominators. Raw mutants killed, requirement weighted kill fractions, and equal service scores must be labeled separately. A percentage from one study is not an effect estimate for another.</p>
+<h2 id="uncertainty-and-comparison">Uncertainty and comparison<a class="headerlink" href="#uncertainty-and-comparison" title="Permanent link">&para;</a></h2>
+<p>The saved analyses resample requirement IDs as pairs so that both conditions for an ID stay together. A service level aggregate can resample within each service before giving services equal weight. The repeated FastAPI prompt analysis additionally resamples three generation runs; with only three runs on one service, its interval is exploratory. An interval containing zero does not prove equivalence. Post hoc selection, protocol differences, and multiple outcomes limit causal interpretation.</p>
+<h2 id="oracle-validity">Oracle validity<a class="headerlink" href="#oracle-validity" title="Permanent link">&para;</a></h2>
+<p>A killed mutant is useful evidence only when the mutant violates the requirement as written. An unchanged service pass is useful only when the suite actually executes a meaningful assertion. Independent human review should inspect the requirement, generated assertion, unchanged service behavior, and mutant behavior while blind to the condition label. The <a href="review.html">failure analysis</a> gives three selected cases that motivate this review.</p><div class="page-nav"><a href="generation.html">← Generation methods</a><a href="benchmarks.html">Benchmark adapters →</a></div></main>
+<footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>
