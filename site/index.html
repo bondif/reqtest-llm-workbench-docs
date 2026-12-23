@@ -16,14 +16,15 @@
 <a class="nav-link" href="diagnostics.html">Diagnostic protocol</a>
 <a class="nav-link" href="benchmarks.html">Benchmark adapters</a>
 <a class="nav-link" href="studies.html">Saved studies</a>
+<a class="nav-link" href="scoring.html">Scoring experiments</a>
 <a class="nav-link" href="review.html">Failure analysis</a>
 <a class="nav-link" href="development.html">Development</a>
 <a class="nav-link" href="limitations.html">Limitations</a></nav>
 <div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
-<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / START HERE</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/4ac1ec70b9d7614558da91a18100301f0eb285ce">Source revision 4ac1ec7 ↗</a></header>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / START HERE</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/be0f249902b9a9a18e35a63413f0f1e501e4386a">Source revision be0f249 ↗</a></header>
 <main id="content" class="content"><h1 id="reqtest-documentation">ReqTest documentation<a class="headerlink" href="#reqtest-documentation" title="Permanent link">&para;</a></h1>
 <p>ReqTest is an inference-only Python workbench for experiments that turn natural language software requirements into structured test specifications and executable REST API tests. It keeps generation inputs, prompt conditions, outputs, and evaluation records together so that a result can be inspected at the requirement level. The software includes a local browser interface, a command line interface, offline structural evaluation, and adapters for executable benchmarks.</p>
-<p>This guide documents <strong>software version 0.1.0</strong> and the saved evidence package at <a href="https://github.com/bondif/reqtest-llm-workbench/tree/4ac1ec70b9d7614558da91a18100301f0eb285ce">software commit <code>4ac1ec7</code></a>. The <a href="https://bondif.github.io/reqtest-llm-workbench-docs/">public documentation</a> is linked from the software repository and manuscript.</p>
+<p>This guide documents <strong>software version 0.1.0</strong> and the saved evidence package at <a href="https://github.com/bondif/reqtest-llm-workbench/tree/be0f249902b9a9a18e35a63413f0f1e501e4386a">software commit <code>be0f249</code></a>. The <a href="https://bondif.github.io/reqtest-llm-workbench-docs/">public documentation</a> is linked from the software repository and manuscript.</p>
 <h2 id="what-the-workbench-does">What the workbench does<a class="headerlink" href="#what-the-workbench-does" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Loads requirement records from JSON, JSON Lines, CSV, or optionally Parquet.</li>
@@ -70,7 +71,7 @@
 </tbody>
 </table>
 <h2 id="scope-of-the-research-claims">Scope of the research claims<a class="headerlink" href="#scope-of-the-research-claims" title="Permanent link">&para;</a></h2>
-<p>The released comparisons are deliberately mixed. On one fixed FastAPI set, a traceability prompt scored 90.0% on a requirement weighted mutant measure in three repeats, while an adapted prior prompt scored 80.0%, 90.0%, and 85.0%. Other service samples changed the direction of the comparison, and published RAITG artifacts outscored ReqTest on a separate four service study. These findings demonstrate a reproducible measurement workflow; they do not establish a generally superior generation method. The adapted APITestGenie prompt is not its complete retrieval system, and the published RAITG artifacts used a different model. See <a href="studies.html">saved studies</a> before comparing any numbers.</p>
+<p>The <a href="scoring.html">scoring experiments</a> compare complete suites with passing tests and show why changing this decision reversed two prompt comparisons. On one fixed FastAPI set, a traceability prompt scored 90.0% on a requirement weighted mutant measure in a single fixed run, while an adapted prior prompt scored 80.0%, 90.0%, and 85.0%. Other service samples changed the direction of the comparison, and published RAITG artifacts outscored ReqTest on a separate four service study. These findings demonstrate a reproducible measurement workflow; they do not establish a generally superior generation method. The adapted APITestGenie prompt is not its complete retrieval system, and the published RAITG artifacts used a different model. See <a href="studies.html">saved studies</a> before comparing any numbers.</p>
 <h2 id="repository-boundaries">Repository boundaries<a class="headerlink" href="#repository-boundaries" title="Permanent link">&para;</a></h2>
 <p>This docs repository contains the guide source and static site. The <a href="https://github.com/bondif/reqtest-llm-workbench">software repository</a> contains the package, tests, protocols, and selected raw results. The manuscript is maintained separately. Full upstream datasets and third party source checkouts are not redistributed here.</p>
 <h2 id="new-same-suite-diagnostic-study">New same-suite diagnostic study<a class="headerlink" href="#new-same-suite-diagnostic-study" title="Permanent link">&para;</a></h2>

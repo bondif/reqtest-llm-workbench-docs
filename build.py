@@ -24,6 +24,7 @@ NAV = [
     ("diagnostics", "Diagnostic protocol", "Same-suite diagnostic records, strict execution and assertion evidence"),
     ("benchmarks", "Benchmark adapters", "RESTestBench and RAITG integration boundaries"),
     ("studies", "Saved studies", "Reproduction map and mixed outcomes"),
+    ("scoring", "Scoring experiments", "Paired scoring, controlled fixture information and stateful services"),
     ("review", "Failure analysis", "Selected cases and human oracle review"),
     ("development", "Development", "Tests, maintenance, and Pages release process"),
     ("limitations", "Limitations", "Threats to validity and responsible interpretation"),
@@ -62,7 +63,7 @@ def render() -> dict[str, bytes]:
 <label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
 <div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation">{nav}</nav>
 <div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
-<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / {html.escape(label.upper())}</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/4ac1ec70b9d7614558da91a18100301f0eb285ce">Source revision 4ac1ec7 ↗</a></header>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / {html.escape(label.upper())}</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/be0f249902b9a9a18e35a63413f0f1e501e4386a">Source revision be0f249 ↗</a></header>
 <main id="content" class="content">{body}<div class="page-nav">{prev_link}{next_link}</div></main>
 <footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>'''
         pages[f"{slug}.html"] = document.encode("utf-8")

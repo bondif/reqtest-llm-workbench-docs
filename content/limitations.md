@@ -29,3 +29,8 @@ The project has saved artifacts, a runnable package, and automated checks. It ha
 ## Prospective scope
 
 The new comparison uses eight convenience-sampled intents and two small tutorial services. Author-written reference tests passed all seeded mutants, but independent semantic assessment and real defects are still missing. The services and public tutorial material may have appeared in model training. The observed assertion sites are a proxy; the main strict gate accepted the same count as a zero exit in this sample. The fixture probe is post hoc with four intents and is sensitive to the model. A zero-containing interval does not establish equivalence.
+
+
+## Scope of the additional experiments
+
+The factorial reuses four FastAPI intents. Providing a suitable key isolates one particular fixture intervention. The 32 new stateful requirements share two authored services and one fault per intent. Their sample size calculation targets a twenty point difference under an assumed paired deviation. The one call per prompt design cannot estimate generation variability within these cells. The Qwen comparison changes both model and applications relative to the original design. No estimate concerns historical defect detection. See [scoring experiments](scoring.md).

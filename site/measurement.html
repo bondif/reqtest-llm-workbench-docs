@@ -16,15 +16,17 @@
 <a class="nav-link" href="diagnostics.html">Diagnostic protocol</a>
 <a class="nav-link" href="benchmarks.html">Benchmark adapters</a>
 <a class="nav-link" href="studies.html">Saved studies</a>
+<a class="nav-link" href="scoring.html">Scoring experiments</a>
 <a class="nav-link" href="review.html">Failure analysis</a>
 <a class="nav-link" href="development.html">Development</a>
 <a class="nav-link" href="limitations.html">Limitations</a></nav>
 <div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
-<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / MEASUREMENT</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/4ac1ec70b9d7614558da91a18100301f0eb285ce">Source revision 4ac1ec7 ↗</a></header>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / MEASUREMENT</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/be0f249902b9a9a18e35a63413f0f1e501e4386a">Source revision be0f249 ↗</a></header>
 <main id="content" class="content"><h1 id="measurement">Measurement<a class="headerlink" href="#measurement" title="Permanent link">&para;</a></h1>
 <p>ReqTest separates <strong>structure</strong>, <strong>reference service execution</strong>, and <strong>fault detection</strong>. A number from one level should not be silently described as another. The historical Req2Test structural runs and executable benchmarks use different corpora. The prospective study and saved RESTestBench audit now measure multiple evidence levels on the same Python test suites. See the <a href="diagnostics.html">diagnostic protocol</a>.</p>
 <h2 id="structural-measures">Structural measures<a class="headerlink" href="#structural-measures" title="Permanent link">&para;</a></h2>
 <p>The offline evaluator records whether the model response is parseable JSON, whether the expected top level fields exist and generated code is nonempty, the fraction of test cases with all required fields, whether IDs match, the fraction of nonempty assertion fields, and lexical evidence support. <code>reference_token_f1</code> measures token overlap between generated source and a dataset reference test. These are transparent proxies: a copied ID, nonempty assertion, or shared token may coexist with an incorrect test oracle. A zero can also reflect formatting failure rather than behavioral failure.</p>
+<p>Evidence support averages the multiset token F1 of the generated evidence field against its requirement over case objects, then averages those scores across requirements. Matching ignores case and counts repetitions. Empty inputs and missing case lists receive zero. This measures lexical overlap. It cannot establish logical support.</p>
 <h2 id="reference-gate-and-mutants">Reference gate and mutants<a class="headerlink" href="#reference-gate-and-mutants" title="Permanent link">&para;</a></h2>
 <p>For requirement <code>i</code> and condition <code>c</code>, let <code>v(i,c)</code> be one if the benchmark records success on the unchanged service, and zero otherwise. Let <code>M(i)</code> be the study's mutant set and <code>k(i,m,c)</code> be one if the generated suite detects mutant <code>m</code> after subtracting failures already present on the unchanged service. The effective requirement score is:</p>
 <pre><code class="language-text">s(i,c) = v(i,c) Ã— [sum over m in M(i) of k(i,m,c)] / |M(i)|

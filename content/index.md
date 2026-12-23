@@ -2,7 +2,7 @@
 
 ReqTest is an inference-only Python workbench for experiments that turn natural language software requirements into structured test specifications and executable REST API tests. It keeps generation inputs, prompt conditions, outputs, and evaluation records together so that a result can be inspected at the requirement level. The software includes a local browser interface, a command line interface, offline structural evaluation, and adapters for executable benchmarks.
 
-This guide documents **software version 0.1.0** and the saved evidence package at [software commit `4ac1ec7`](https://github.com/bondif/reqtest-llm-workbench/tree/4ac1ec70b9d7614558da91a18100301f0eb285ce). The [public documentation](https://bondif.github.io/reqtest-llm-workbench-docs/) is linked from the software repository and manuscript.
+This guide documents **software version 0.1.0** and the saved evidence package at [software commit `be0f249`](https://github.com/bondif/reqtest-llm-workbench/tree/be0f249902b9a9a18e35a63413f0f1e501e4386a). The [public documentation](https://bondif.github.io/reqtest-llm-workbench-docs/) is linked from the software repository and manuscript.
 
 ## What the workbench does
 
@@ -28,7 +28,7 @@ The three evidence levels answer different questions. A structurally valid speci
 
 ## Scope of the research claims
 
-The released comparisons are deliberately mixed. On one fixed FastAPI set, a traceability prompt scored 90.0% on a requirement weighted mutant measure in three repeats, while an adapted prior prompt scored 80.0%, 90.0%, and 85.0%. Other service samples changed the direction of the comparison, and published RAITG artifacts outscored ReqTest on a separate four service study. These findings demonstrate a reproducible measurement workflow; they do not establish a generally superior generation method. The adapted APITestGenie prompt is not its complete retrieval system, and the published RAITG artifacts used a different model. See [saved studies](studies.md) before comparing any numbers.
+The [scoring experiments](scoring.md) compare complete suites with passing tests and show why changing this decision reversed two prompt comparisons. On one fixed FastAPI set, a traceability prompt scored 90.0% on a requirement weighted mutant measure in a single fixed run, while an adapted prior prompt scored 80.0%, 90.0%, and 85.0%. Other service samples changed the direction of the comparison, and published RAITG artifacts outscored ReqTest on a separate four service study. These findings demonstrate a reproducible measurement workflow; they do not establish a generally superior generation method. The adapted APITestGenie prompt is not its complete retrieval system, and the published RAITG artifacts used a different model. See [saved studies](studies.md) before comparing any numbers.
 
 ## Repository boundaries
 

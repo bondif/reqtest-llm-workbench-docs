@@ -16,11 +16,12 @@
 <a class="nav-link" href="diagnostics.html">Diagnostic protocol</a>
 <a class="nav-link" href="benchmarks.html">Benchmark adapters</a>
 <a class="nav-link" href="studies.html">Saved studies</a>
+<a class="nav-link" href="scoring.html">Scoring experiments</a>
 <a class="nav-link" href="review.html">Failure analysis</a>
 <a class="nav-link active" href="development.html" aria-current="page">Development</a>
 <a class="nav-link" href="limitations.html">Limitations</a></nav>
 <div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
-<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / DEVELOPMENT</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/4ac1ec70b9d7614558da91a18100301f0eb285ce">Source revision 4ac1ec7 ↗</a></header>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / DEVELOPMENT</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/be0f249902b9a9a18e35a63413f0f1e501e4386a">Source revision be0f249 ↗</a></header>
 <main id="content" class="content"><h1 id="development-and-maintenance">Development and maintenance<a class="headerlink" href="#development-and-maintenance" title="Permanent link">&para;</a></h1>
 <p>This page is for maintainers of ReqTest and the separate documentation repository. The software and docs have different release cycles. Keep claims synchronized with the software commit cited at the top of every page.</p>
 <h2 id="software-checkout">Software checkout<a class="headerlink" href="#software-checkout" title="Permanent link">&para;</a></h2>
@@ -54,9 +55,11 @@ python evaluation/prospective/analyze_followup.py --parent results/prospective-d
 </code></pre>
 <p>Use a fresh output directory for new generated runs. Offline analysis uses no provider key.</p>
 <h2 id="supplementary-evidence-reconstruction">Supplementary evidence reconstruction<a class="headerlink" href="#supplementary-evidence-reconstruction" title="Permanent link">&para;</a></h2>
-<p>From the main source repository, verify the supplementary artifact and regenerate the numerical rows of all six manuscript tables and both figure sources:</p>
+<p>From the main source repository, verify the supplementary artifact and regenerate the numerical rows of Tables 2 through 8 and both figure sources:</p>
 <pre><code class="language-bash">python evaluation/prospective/verify_artifacts.py --out results/supplementary-evidence --check
+python evaluation/prospective/extension_analysis.py --out results/extensions/analysis.json
+python evaluation/prospective/verify_artifacts.py --out results/extensions --check
 python evaluation/rebuild_paper_artifacts.py --out results/supplementary-evidence/paper-artifacts
 </code></pre>
-<p>The complete <a href="https://github.com/bondif/reqtest-llm-workbench/blob/4ac1ec70b9d7614558da91a18100301f0eb285ce/results/supplementary-evidence/README.md">guide</a> specifies the archived input for each table, the optional analysis dependencies, replay steps and exact Mermaid JS hash. Table 6 is derived from cluster_sensitivity.json, which cluster_sensitivity.py regenerates from the prospective archive.</p><div class="page-nav"><a href="review.html">← Failure analysis</a><a href="limitations.html">Limitations →</a></div></main>
+<p>The complete <a href="https://github.com/bondif/reqtest-llm-workbench/blob/be0f249902b9a9a18e35a63413f0f1e501e4386a/results/supplementary-evidence/README.md">guide</a> specifies the archived input for each table, the optional analysis dependencies, replay steps and exact Mermaid JS hash. Table 1 compares protocols qualitatively. Table 8 is derived from cluster_sensitivity.json, which cluster_sensitivity.py regenerates from the prospective archive.</p><div class="page-nav"><a href="review.html">← Failure analysis</a><a href="limitations.html">Limitations →</a></div></main>
 <footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

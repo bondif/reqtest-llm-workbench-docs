@@ -44,8 +44,12 @@ reqtest select-portfolio --run results/first --run results/second --service fast
 
 The selector uses the original-service result only. Mutant outcomes do not influence selection.
 
+## Matching individual tests
+
+Preserve the order of tests within each file. A node qualifies if setup, call and teardown pass on the original service, no expected failure applies and its call reaches a recognized assertion site. Credit a mutant once if a qualifying node with the same pytest identity has an unexpected assertion exception during its mutant call. A fixture failure alone earns no credit. For a recovered node, rerun it separately to check state dependencies before reuse. The [scoring experiments](scoring.md) show when these rules change an evaluation.
+
 ## Executable study workflow
 
 The prospective study directory contains the pinned two-service source code and third-party licenses, reference tests, intent-specific mutations, exact prompt conditions, frozen schedule, Docker setup, generation and execution scripts and a blinded review packet. A fresh service process is used per test execution. The test runner is isolated from external networks and no model credentials are provided to the containers.
 
-See the [saved studies](studies.md) and the [reproduction guide](https://github.com/bondif/reqtest-llm-workbench/blob/4ac1ec70b9d7614558da91a18100301f0eb285ce/evaluation/prospective/README.md) for inspection, replay and intentional regeneration commands.
+See the [saved studies](studies.md) and the [reproduction guide](https://github.com/bondif/reqtest-llm-workbench/blob/be0f249902b9a9a18e35a63413f0f1e501e4386a/evaluation/prospective/README.md) for inspection, replay and intentional regeneration commands.

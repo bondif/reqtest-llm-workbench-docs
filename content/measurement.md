@@ -6,6 +6,8 @@ ReqTest separates **structure**, **reference service execution**, and **fault de
 
 The offline evaluator records whether the model response is parseable JSON, whether the expected top level fields exist and generated code is nonempty, the fraction of test cases with all required fields, whether IDs match, the fraction of nonempty assertion fields, and lexical evidence support. `reference_token_f1` measures token overlap between generated source and a dataset reference test. These are transparent proxies: a copied ID, nonempty assertion, or shared token may coexist with an incorrect test oracle. A zero can also reflect formatting failure rather than behavioral failure.
 
+Evidence support averages the multiset token F1 of the generated evidence field against its requirement over case objects, then averages those scores across requirements. Matching ignores case and counts repetitions. Empty inputs and missing case lists receive zero. This measures lexical overlap. It cannot establish logical support.
+
 ## Reference gate and mutants
 
 For requirement `i` and condition `c`, let `v(i,c)` be one if the benchmark records success on the unchanged service, and zero otherwise. Let `M(i)` be the study's mutant set and `k(i,m,c)` be one if the generated suite detects mutant `m` after subtracting failures already present on the unchanged service. The effective requirement score is:
