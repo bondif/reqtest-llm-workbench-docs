@@ -1,8 +1,8 @@
 # ReqTest documentation
 
-ReqTest is an inference only Python workbench for experiments that turn natural language software requirements into structured test specifications and executable REST API tests. It keeps generation inputs, prompt conditions, outputs, and evaluation records together so that a result can be inspected at the requirement level. The software includes a local browser interface, a command line interface, offline structural evaluation, and adapters for executable benchmarks.
+ReqTest is an inference-only Python workbench for experiments that turn natural language software requirements into structured test specifications and executable REST API tests. It keeps generation inputs, prompt conditions, outputs, and evaluation records together so that a result can be inspected at the requirement level. The software includes a local browser interface, a command line interface, offline structural evaluation, and adapters for executable benchmarks.
 
-This guide documents **software version 0.1.0** and the saved evidence package at [software commit `f7f8445`](https://github.com/bondif/reqtest-llm-workbench/tree/f7f84451866d600a7c6252653014ab07130a9cf6). The public docs URL will be added to the software repository and paper after this separate repository is published.
+This guide documents **software version 0.1.0** and the saved evidence package at [software commit `4ac1ec7`](https://github.com/bondif/reqtest-llm-workbench/tree/4ac1ec70b9d7614558da91a18100301f0eb285ce). The [public documentation](https://bondif.github.io/reqtest-llm-workbench-docs/) is linked from the software repository and manuscript.
 
 ## What the workbench does
 

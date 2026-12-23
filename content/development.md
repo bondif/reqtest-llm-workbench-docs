@@ -55,11 +55,11 @@ Use a fresh output directory for new generated runs. Offline analysis uses no pr
 
 ## Supplementary evidence reconstruction
 
-From the main source repository, verify the supplementary artifact and regenerate manuscript table rows and figure sources:
+From the main source repository, verify the supplementary artifact and regenerate the numerical rows of all six manuscript tables and both figure sources:
 
 ~~~bash
 python evaluation/prospective/verify_artifacts.py --out results/supplementary-evidence --check
 python evaluation/rebuild_paper_artifacts.py --out results/supplementary-evidence/paper-artifacts
 ~~~
 
-The complete [guide](https://github.com/bondif/reqtest-llm-workbench/blob/f7f84451866d600a7c6252653014ab07130a9cf6/results/supplementary-evidence/README.md) specifies the optional analysis dependencies, replay steps and exact Mermaid JS hash.
+The complete [guide](https://github.com/bondif/reqtest-llm-workbench/blob/4ac1ec70b9d7614558da91a18100301f0eb285ce/results/supplementary-evidence/README.md) specifies the archived input for each table, the optional analysis dependencies, replay steps and exact Mermaid JS hash. Table 6 is derived from cluster_sensitivity.json, which cluster_sensitivity.py regenerates from the prospective archive.

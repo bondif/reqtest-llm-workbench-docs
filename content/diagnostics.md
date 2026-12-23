@@ -48,4 +48,4 @@ The selector uses the original-service result only. Mutant outcomes do not influ
 
 The prospective study directory contains the pinned two-service source code and third-party licenses, reference tests, intent-specific mutations, exact prompt conditions, frozen schedule, Docker setup, generation and execution scripts and a blinded review packet. A fresh service process is used per test execution. The test runner is isolated from external networks and no model credentials are provided to the containers.
 
-See the [saved studies](studies.md) and the [reproduction guide](https://github.com/bondif/reqtest-llm-workbench/blob/f7f84451866d600a7c6252653014ab07130a9cf6/evaluation/prospective/README.md) for inspection, replay and intentional regeneration commands.
+See the [saved studies](studies.md) and the [reproduction guide](https://github.com/bondif/reqtest-llm-workbench/blob/4ac1ec70b9d7614558da91a18100301f0eb285ce/evaluation/prospective/README.md) for inspection, replay and intentional regeneration commands.
