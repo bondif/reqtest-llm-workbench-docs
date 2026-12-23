@@ -62,7 +62,7 @@ def render() -> dict[str, bytes]:
 <label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
 <div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation">{nav}</nav>
 <div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
-<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / {html.escape(label.upper())}</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/1a3f13a1cbaaaaf230cbdf031317f9fe91ca8f9a">Source revision 1a3f13a ↗</a></header>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / {html.escape(label.upper())}</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/2b45e24adce0d9b00756ae10431a35a9336d2fcf">Source revision 2b45e24 ↗</a></header>
 <main id="content" class="content">{body}<div class="page-nav">{prev_link}{next_link}</div></main>
 <footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>'''
         pages[f"{slug}.html"] = document.encode("utf-8")

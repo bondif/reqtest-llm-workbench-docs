@@ -20,7 +20,7 @@
 <a class="nav-link" href="development.html">Development</a>
 <a class="nav-link" href="limitations.html">Limitations</a></nav>
 <div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
-<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / DIAGNOSTIC PROTOCOL</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/1a3f13a1cbaaaaf230cbdf031317f9fe91ca8f9a">Source revision 1a3f13a ↗</a></header>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / DIAGNOSTIC PROTOCOL</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/2b45e24adce0d9b00756ae10431a35a9336d2fcf">Source revision 2b45e24 ↗</a></header>
 <main id="content" class="content"><h1 id="diagnostic-protocol">Diagnostic protocol<a class="headerlink" href="#diagnostic-protocol" title="Permanent link">&para;</a></h1>
 <p>The diagnostic path measures the same executable Python suite at structure, reference execution, observed assertion sites and mutation outcome. It also records source hashes and the exact prompt used. This complements the older structural Req2Test records, which are a distinct synthetic corpus.</p>
 <p><img alt="ReqTest diagnostic workflow" src="images/reqtest-diagnostic-workflow.png" /></p>
@@ -76,5 +76,5 @@ reqtest diagnose test_api.py --requirement-id F1 --pytest-output pytest.txt --re
 <p>The selector uses the original-service result only. Mutant outcomes do not influence selection.</p>
 <h2 id="executable-study-workflow">Executable study workflow<a class="headerlink" href="#executable-study-workflow" title="Permanent link">&para;</a></h2>
 <p>The prospective study directory contains the pinned two-service source code and third-party licenses, reference tests, intent-specific mutations, exact prompt conditions, frozen schedule, Docker setup, generation and execution scripts and a blinded review packet. A fresh service process is used per test execution. The test runner is isolated from external networks and no model credentials are provided to the containers.</p>
-<p>See the <a href="studies.html">saved studies</a> and the <a href="https://github.com/bondif/reqtest-llm-workbench/blob/1a3f13a1cbaaaaf230cbdf031317f9fe91ca8f9a/evaluation/prospective/README.md">reproduction guide</a> for inspection, replay and intentional regeneration commands.</p><div class="page-nav"><a href="measurement.html">← Measurement</a><a href="benchmarks.html">Benchmark adapters →</a></div></main>
+<p>See the <a href="studies.html">saved studies</a> and the <a href="https://github.com/bondif/reqtest-llm-workbench/blob/2b45e24adce0d9b00756ae10431a35a9336d2fcf/evaluation/prospective/README.md">reproduction guide</a> for inspection, replay and intentional regeneration commands.</p><div class="page-nav"><a href="measurement.html">← Measurement</a><a href="benchmarks.html">Benchmark adapters →</a></div></main>
 <footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>
