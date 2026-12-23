@@ -13,13 +13,14 @@
 <a class="nav-link" href="data.html">Data and artifacts</a>
 <a class="nav-link" href="generation.html">Generation methods</a>
 <a class="nav-link" href="measurement.html">Measurement</a>
+<a class="nav-link" href="diagnostics.html">Diagnostic protocol</a>
 <a class="nav-link" href="benchmarks.html">Benchmark adapters</a>
 <a class="nav-link" href="studies.html">Saved studies</a>
 <a class="nav-link" href="review.html">Failure analysis</a>
 <a class="nav-link" href="development.html">Development</a>
 <a class="nav-link" href="limitations.html">Limitations</a></nav>
 <div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
-<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / COMMAND LINE</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e7a060ba4cd8bc89adba85430a3bbce698d750d3">Source revision e7a060b ↗</a></header>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / COMMAND LINE</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/1a3f13a1cbaaaaf230cbdf031317f9fe91ca8f9a">Source revision 1a3f13a ↗</a></header>
 <main id="content" class="content"><h1 id="command-line">Command line<a class="headerlink" href="#command-line" title="Permanent link">&para;</a></h1>
 <p>The installed commands are <code>reqtest</code> and <code>reqtest-ui</code>. Run <code>reqtest --help</code> or <code>reqtest &lt;command&gt; --help</code> for the exact options of your installed revision. The examples below describe version 0.1.0. Commands are shown from the software repository root, so relative paths resolve there.</p>
 <h2 id="core-workflow">Core workflow<a class="headerlink" href="#core-workflow" title="Permanent link">&para;</a></h2>
@@ -78,5 +79,7 @@ reqtest evaluate results/traceable.jsonl --out results/traceable.evaluation.json
 </table>
 <p>Neither selector sees mutant outcomes during selection. This avoids directly choosing a suite because it detects the evaluation mutants. The benchmark adapter and its runner are documented in <a href="benchmarks.html">Benchmark adapters</a>.</p>
 <h2 id="secrets-and-operational-checks">Secrets and operational checks<a class="headerlink" href="#secrets-and-operational-checks" title="Permanent link">&para;</a></h2>
-<p>Prefer the <code>GROQ_API_KEY</code> environment variable over the <code>--api-key</code> option, which can reveal a key in process listings or command history. The CLI offers a bounded inference guard for supported Groq models. Run <code>reqtest budget --help</code> to inspect its operational controls. Keep credentials out of saved artifacts and version control.</p><div class="page-nav"><a href="interface.html">← Browser workbench</a><a href="architecture.html">Architecture →</a></div></main>
+<p>Prefer the <code>GROQ_API_KEY</code> environment variable over the <code>--api-key</code> option, which can reveal a key in process listings or command history. The CLI offers a bounded inference guard for supported Groq models. Run <code>reqtest budget --help</code> to inspect its operational controls. Keep credentials out of saved artifacts and version control.</p>
+<h2 id="source-and-runtime-diagnostics">Source and runtime diagnostics<a class="headerlink" href="#source-and-runtime-diagnostics" title="Permanent link">&para;</a></h2>
+<p>Use reqtest diagnose with a source path, optional requirement ID, and a paired pytest-output log and return code. The optional strict flag on select-fallback and select-portfolio requires actual passing-test evidence. See <a href="diagnostics.html">Diagnostic protocol</a>.</p><div class="page-nav"><a href="interface.html">← Browser workbench</a><a href="architecture.html">Architecture →</a></div></main>
 <footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

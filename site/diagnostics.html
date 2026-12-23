@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Same-suite diagnostic records, strict execution and assertion evidence"><title>Diagnostic protocol · ReqTest docs</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to content</a><div class="shell">
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.1.0</small></span></a>
+<label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
+<div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation"><a class="nav-link" href="index.html">Start here</a>
+<a class="nav-link" href="quickstart.html">Quick start</a>
+<a class="nav-link" href="interface.html">Browser workbench</a>
+<a class="nav-link" href="cli.html">Command line</a>
+<a class="nav-link" href="architecture.html">Architecture</a>
+<a class="nav-link" href="data.html">Data and artifacts</a>
+<a class="nav-link" href="generation.html">Generation methods</a>
+<a class="nav-link" href="measurement.html">Measurement</a>
+<a class="nav-link active" href="diagnostics.html" aria-current="page">Diagnostic protocol</a>
+<a class="nav-link" href="benchmarks.html">Benchmark adapters</a>
+<a class="nav-link" href="studies.html">Saved studies</a>
+<a class="nav-link" href="review.html">Failure analysis</a>
+<a class="nav-link" href="development.html">Development</a>
+<a class="nav-link" href="limitations.html">Limitations</a></nav>
+<div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / DIAGNOSTIC PROTOCOL</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/1a3f13a1cbaaaaf230cbdf031317f9fe91ca8f9a">Source revision 1a3f13a ↗</a></header>
+<main id="content" class="content"><h1 id="diagnostic-protocol">Diagnostic protocol<a class="headerlink" href="#diagnostic-protocol" title="Permanent link">&para;</a></h1>
+<p>The diagnostic path measures the same executable Python suite at structure, reference execution, observed assertion sites and mutation outcome. It also records source hashes and the exact prompt used. This complements the older structural Req2Test records, which are a distinct synthetic corpus.</p>
+<p><img alt="ReqTest diagnostic workflow" src="images/reqtest-diagnostic-workflow.png" /></p>
+<p>The editable diagram is <a href="images/reqtest-diagnostic-workflow.mmd">Mermaid source</a>.</p>
+<h2 id="offline-diagnostic-command">Offline diagnostic command<a class="headerlink" href="#offline-diagnostic-command" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">reqtest diagnose test_api.py --requirement-id F1
+reqtest diagnose test_api.py --requirement-id F1 --pytest-output pytest.txt --returncode 0
+</code></pre>
+<p>The first command returns static evidence. The second also classifies a saved pytest terminal summary. Neither executes the test nor calls a model. When the log is absent or ambiguous, the strict gate fails closed.</p>
+<h3 id="structural-fields">Structural fields<a class="headerlink" href="#structural-fields" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nonempty</td>
+<td>Source contains non-whitespace characters</td>
+</tr>
+<tr>
+<td>syntax_valid</td>
+<td>Python parses and compiles</td>
+</tr>
+<tr>
+<td>test_functions</td>
+<td>Number of functions named with the pytest test prefix</td>
+</tr>
+<tr>
+<td>assertion_sites</td>
+<td>Unique line numbers for explicit asserts and recognized assertion calls</td>
+</tr>
+<tr>
+<td>skip_sites</td>
+<td>Static markers and recognized calls associated with skip or expected failure</td>
+</tr>
+<tr>
+<td>trace_id_present</td>
+<td>Exact source comment containing the requested identity; null when not requested</td>
+</tr>
+</tbody>
+</table>
+<p>An exact identifier signals metadata compliance. A static assertion site may be unreachable or irrelevant.</p>
+<h3 id="runtime-fields">Runtime fields<a class="headerlink" href="#runtime-fields" title="Permanent link">&para;</a></h3>
+<p>The prospective runner records pytest collection, test phase report outcomes, and lines reached in the generated file during the test call. The assertion_observed field is true if any recognized site was reached. It is null when tracking was unavailable, as in a historical log. The strict gate requires compilation, an exit code of zero, at least one passing test, and no failures, errors, or unexpected successes. It rejects skipped-only runs and unknown terminal summaries.</p>
+<p>Named statuses include empty_source, syntax_error, timeout, collection_or_setup_error, skipped_only, no_executed_tests, reference_pass, assertion_failure, test_failure_other, unknown_execution, service_error, and other_failure.</p>
+<h2 id="optional-strict-candidate-selection">Optional strict candidate selection<a class="headerlink" href="#optional-strict-candidate-selection" title="Permanent link">&para;</a></h2>
+<p>The existing selection commands accept --strict, requiring recorded actual passing-test evidence before choosing a candidate. Old benchmark flag behavior remains the default for reproducing historical results.</p>
+<pre><code class="language-bash">reqtest select-portfolio --run results/first --run results/second --service fastapi --out results/strict-selection --strict
+</code></pre>
+<p>The selector uses the original-service result only. Mutant outcomes do not influence selection.</p>
+<h2 id="executable-study-workflow">Executable study workflow<a class="headerlink" href="#executable-study-workflow" title="Permanent link">&para;</a></h2>
+<p>The prospective study directory contains the pinned two-service source code and third-party licenses, reference tests, intent-specific mutations, exact prompt conditions, frozen schedule, Docker setup, generation and execution scripts and a blinded review packet. A fresh service process is used per test execution. The test runner is isolated from external networks and no model credentials are provided to the containers.</p>
+<p>See the <a href="studies.html">saved studies</a> and the <a href="https://github.com/bondif/reqtest-llm-workbench/blob/1a3f13a1cbaaaaf230cbdf031317f9fe91ca8f9a/evaluation/prospective/README.md">reproduction guide</a> for inspection, replay and intentional regeneration commands.</p><div class="page-nav"><a href="measurement.html">← Measurement</a><a href="benchmarks.html">Benchmark adapters →</a></div></main>
+<footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

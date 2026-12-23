@@ -13,13 +13,14 @@
 <a class="nav-link" href="data.html">Data and artifacts</a>
 <a class="nav-link" href="generation.html">Generation methods</a>
 <a class="nav-link" href="measurement.html">Measurement</a>
+<a class="nav-link" href="diagnostics.html">Diagnostic protocol</a>
 <a class="nav-link" href="benchmarks.html">Benchmark adapters</a>
 <a class="nav-link" href="studies.html">Saved studies</a>
 <a class="nav-link" href="review.html">Failure analysis</a>
 <a class="nav-link" href="development.html">Development</a>
 <a class="nav-link" href="limitations.html">Limitations</a></nav>
 <div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
-<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / ARCHITECTURE</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e7a060ba4cd8bc89adba85430a3bbce698d750d3">Source revision e7a060b ↗</a></header>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / ARCHITECTURE</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/1a3f13a1cbaaaaf230cbdf031317f9fe91ca8f9a">Source revision 1a3f13a ↗</a></header>
 <main id="content" class="content"><h1 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h1>
 <p>ReqTest is a Python package with a standard library core. It deliberately separates the model call from data loading, prompt construction, saved artifacts, and scoring. This makes it possible to evaluate old outputs without another call and to inspect which layer produced a failure.</p>
 <pre><code class="language-text">Requirement file
@@ -107,5 +108,7 @@
 <p>Saved outputs contain the prompt digest and retrieved example IDs; benchmark studies also retain input identities, model settings, generated test source, execution logs, and analysis files. The evidence matrix script hashes twelve source files and checks cross file counts. These records support an audit of the reported result, but do not make model generation bit reproducible. Even with the same nominal settings, provider output can vary.</p>
 <p>When a strict JSON schema request is rejected by the provider, the generation path can retry once in JSON object mode and then once with an unconstrained response format for the specific validation error. Metadata records the fallback mode. The offline evaluator still validates the returned content independently. This behavior prevents a provider formatting failure from being mistaken for a successful structured result.</p>
 <h2 id="extension-points">Extension points<a class="headerlink" href="#extension-points" title="Permanent link">&para;</a></h2>
-<p>New datasets can be normalized into records with <code>id</code>, <code>requirement</code>, and optional reference fields. New prompt conditions should preserve condition labels, raw outputs, and prompt digests. New benchmark adapters should expose the unchanged service gate and per requirement fault set explicitly. Avoid changing scoring denominators without a new protocol and report schema; otherwise results from different studies can appear comparable when they are not.</p><div class="page-nav"><a href="cli.html">← Command line</a><a href="data.html">Data and artifacts →</a></div></main>
+<p>New datasets can be normalized into records with <code>id</code>, <code>requirement</code>, and optional reference fields. New prompt conditions should preserve condition labels, raw outputs, and prompt digests. New benchmark adapters should expose the unchanged service gate and per requirement fault set explicitly. Avoid changing scoring denominators without a new protocol and report schema; otherwise results from different studies can appear comparable when they are not.</p>
+<h2 id="diagnostic-extension">Diagnostic extension<a class="headerlink" href="#diagnostic-extension" title="Permanent link">&para;</a></h2>
+<p>The diagnostics module inspects Python source and classifies saved pytest reports. The prospective runner pairs it with collection and execution-line tracing, frozen service variants, and per-suite JSON records. See <a href="diagnostics.html">Diagnostic protocol</a>.</p><div class="page-nav"><a href="cli.html">← Command line</a><a href="data.html">Data and artifacts →</a></div></main>
 <footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

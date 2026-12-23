@@ -1,6 +1,6 @@
 # Failure analysis and human review
 
-Aggregate scores hide different reasons for failure. The three examples below were selected **after** inspecting the saved outcomes to illustrate distinct mechanisms. They do not estimate how common those mechanisms are. The source files and checks are indexed in the software repository's [evidence analysis](https://github.com/bondif/reqtest-llm-workbench/blob/e7a060ba4cd8bc89adba85430a3bbce698d750d3/results/evidence-analysis.md).
+Aggregate scores hide different reasons for failure. The three examples below were selected **after** inspecting the saved outcomes to illustrate distinct mechanisms. A later systematic audit counts the observable failure categories across 330 generated saved suites. The source files and checks are indexed in the software repository's [evidence analysis](https://github.com/bondif/reqtest-llm-workbench/blob/1a3f13a1cbaaaaf230cbdf031317f9fe91ca8f9a/results/evidence-analysis.md).
 
 ## Case 1: no extracted test code
 
@@ -26,3 +26,12 @@ Independent review was not available for the released paper draft. A future stud
 6. Publish deidentified ratings, the rubric, and the analysis script when permitted.
 
 The `annotation-template` command can prepare blinded outputs; `analyze-reviews` can summarize ratings and agreement. Neither an automated structural metric nor an LLM judge replaces independent semantic review. Do not calculate a human validation rate from these three purposively selected examples.
+
+
+## Systematic failure distributions
+
+The legacy generated archives have 257 strict reference passes, 45 assertion failures, 12 other test failures, five empty sources, four collection/setup errors, three unknown execution records, three no-executed-test outcomes and one skipped-only result. The prospective experiment adds a separate census of 384 suites: 245 strict passes, 80 assertion failures on the original service, 37 collection/setup errors, 20 other test failures, one timeout, and one syntax failure. These are reproducible operational categories; the underlying semantic cause can require inspection.
+
+The prospective diagnostic identified 83 reference failures with HTTP 500 evidence, entirely within the less explicit FastAPI cases. The tutorial uses three seeded identifiers and provides no enumeration route. A post-hoc fixture-context probe is described in the [saved studies](studies.md).
+
+The second automated RAITG reviewer pass produced a weighted Cohen kappa of 0.370 with the first reviewer; this is model-to-model agreement. Independent human review remains outstanding. The prospective [unscored reviewer packet](https://github.com/bondif/reqtest-llm-workbench/blob/1a3f13a1cbaaaaf230cbdf031317f9fe91ca8f9a/results/prospective-diagnostic/review-packet.csv) includes 128 anonymous candidate tests. Each intent, wording, model and condition contributes one uniformly chosen repeat; keep the key away from reviewers. Independently rate mutant relevance as clear, ambiguous or unsupported for each wording. The author-written reference tests only establish calibration.

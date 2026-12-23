@@ -4,7 +4,7 @@ Executable API experiments need a running service, a known correct version, and 
 
 ## RESTestBench interface
 
-The ReqTest adapter implements RESTestBench's noninteractive Python test generator interface. The upstream runner imports a shim from its `tools/` directory, supplies a requirement and service context, and expects a generated pytest file. ReqTest can use requirement text, an OpenAPI description, and an API base address. The benchmark first tests the suite against the original service, then against requirement specific mutants. The [adapter instructions](https://github.com/bondif/reqtest-llm-workbench/blob/e7a060ba4cd8bc89adba85430a3bbce698d750d3/integrations/restestbench/README.md) name the exact shim and patch files.
+The ReqTest adapter implements RESTestBench's noninteractive Python test generator interface. The upstream runner imports a shim from its `tools/` directory, supplies a requirement and service context, and expects a generated pytest file. ReqTest can use requirement text, an OpenAPI description, and an API base address. The benchmark first tests the suite against the original service, then against requirement specific mutants. The [adapter instructions](https://github.com/bondif/reqtest-llm-workbench/blob/1a3f13a1cbaaaaf230cbdf031317f9fe91ca8f9a/integrations/restestbench/README.md) name the exact shim and patch files.
 
 The integration requires an upstream RESTestBench checkout, its service dependencies, and Docker. Install ReqTest in the benchmark's Python environment and copy `integrations/restestbench/reqtest_adapter.py` to the upstream `tools/` directory. Apply the included timeout patch to the pinned upstream revision before long execution runs; it connects the runner's configured timeout to child processes and prevents orphan pytest processes from contaminating later mutants. Keep the patch and benchmark revision in the run record.
 
@@ -16,7 +16,7 @@ The reference gate as saved by the benchmark can count a skipped suite. In the F
 
 ## RAITG boundary
 
-The RAITG comparison uses four services, 172 requirements, and 293 frozen mutants in its saved protocol. ReqTest and a fresh source grounded prompt used the same model for one comparison. Published RAITG artifacts used a different model, so they provide contextual evidence rather than an isolated method comparison. The score gives each service equal weight and uses that study's frozen mutant denominator. The [four service protocol](https://github.com/bondif/reqtest-llm-workbench/blob/e7a060ba4cd8bc89adba85430a3bbce698d750d3/evaluation/RAITG_120B_FOUR_SERVICE_PROTOCOL.md) records the bridge and scoring details.
+The RAITG comparison uses four services, 172 requirements, and 293 frozen mutants in its saved protocol. ReqTest and a fresh source grounded prompt used the same model for one comparison. Published RAITG artifacts used a different model, so they provide contextual evidence rather than an isolated method comparison. The score gives each service equal weight and uses that study's frozen mutant denominator. The [four service protocol](https://github.com/bondif/reqtest-llm-workbench/blob/1a3f13a1cbaaaaf230cbdf031317f9fe91ca8f9a/evaluation/RAITG_120B_FOUR_SERVICE_PROTOCOL.md) records the bridge and scoring details.
 
 ## Designing a new executable comparison
 
@@ -29,3 +29,7 @@ The RAITG comparison uses four services, 172 requirements, and 293 frozen mutant
 7. Report per requirement outcomes, raw mutant counts, requirement weighted scores, uncertainty, exclusions, and deviations.
 
 If a service needs a bridge or local patch, name it and test it separately. Do not describe a local prompt adaptation as a replication of the full original system unless all material components were included.
+
+## Prospective tutorial services
+
+The two public example revisions are bundled with their licenses and manifest. Eight author-defined intents and sixteen seeded mutants are calibrated on reference tests. The Docker runner evaluates generated Python on fresh process state. The separate [prospective guide](https://github.com/bondif/reqtest-llm-workbench/blob/1a3f13a1cbaaaaf230cbdf031317f9fe91ca8f9a/evaluation/prospective/README.md) covers exact revisions, replay and the controlled context follow-up.

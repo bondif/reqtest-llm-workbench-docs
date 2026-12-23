@@ -41,3 +41,14 @@ This documentation repository has its own Git history. Create its GitHub remote 
 ## Content review checklist
 
 Confirm every command against `reqtest --help` at the pinned software revision. Check that screenshots still represent the current UI. Verify citations and study numbers against saved artifacts, not only prose summaries. Keep the limitation that structural and executable results come from different corpora visible near any summary table. Do not include API keys, local user paths, raw private data, or the paper source in this documentation repository.
+
+## Verify diagnostic artifacts
+
+~~~bash
+python evaluation/audit_legacy_diagnostics.py --check
+python evaluation/prospective/verify_artifacts.py --out results/prospective-diagnostic --check
+python evaluation/prospective/analyze.py --out results/prospective-diagnostic
+python evaluation/prospective/analyze_followup.py --parent results/prospective-diagnostic
+~~~
+
+Use a fresh output directory for new generated runs. Offline analysis uses no provider key.

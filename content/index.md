@@ -2,7 +2,7 @@
 
 ReqTest is an inference only Python workbench for experiments that turn natural language software requirements into structured test specifications and executable REST API tests. It keeps generation inputs, prompt conditions, outputs, and evaluation records together so that a result can be inspected at the requirement level. The software includes a local browser interface, a command line interface, offline structural evaluation, and adapters for executable benchmarks.
 
-This guide documents **software version 0.1.0** and the saved evidence package at [software commit `e7a060b`](https://github.com/bondif/reqtest-llm-workbench/tree/e7a060ba4cd8bc89adba85430a3bbce698d750d3). The public docs URL will be added to the software repository and paper after this separate repository is published.
+This guide documents **software version 0.1.0** and the saved evidence package at [software commit `1a3f13a`](https://github.com/bondif/reqtest-llm-workbench/tree/1a3f13a1cbaaaaf230cbdf031317f9fe91ca8f9a). The public docs URL will be added to the software repository and paper after this separate repository is published.
 
 ## What the workbench does
 
@@ -33,3 +33,7 @@ The released comparisons are deliberately mixed. On one fixed FastAPI set, a tra
 ## Repository boundaries
 
 This docs repository contains the guide source and static site. The [software repository](https://github.com/bondif/reqtest-llm-workbench) contains the package, tests, protocols, and selected raw results. The manuscript is maintained separately. Full upstream datasets and third party source checkouts are not redistributed here.
+
+## New same-suite diagnostic study
+
+Read [Diagnostic protocol](diagnostics.md) and [Saved studies](studies.md) for the complete 384-suite prospective study, the 48-suite fixture probe, and the systematic audit of 330 saved suites. The released scripts support offline analysis and container replay.

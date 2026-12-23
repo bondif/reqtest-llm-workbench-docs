@@ -25,3 +25,7 @@ Three independent generations on one FastAPI service offer a small look at run v
 ## External validation remains open
 
 The project has saved artifacts, a runnable package, and automated checks. It has not yet established independent adoption or a blinded human oracle assessment for the selected cases. A stronger future study would compare complete runnable systems on new services with matched inference conditions, require executed assertions, and publish independent adjudication of ambiguous mutants. The current documentation reports limitations alongside findings rather than converting missing evidence into a positive claim.
+
+## Prospective scope
+
+The new comparison uses eight convenience-sampled intents and two small tutorial services. Author-written reference tests passed all seeded mutants, but independent semantic assessment and real defects are still missing. The services and public tutorial material may have appeared in model training. The observed assertion sites are a proxy; the main strict gate accepted the same count as a zero exit in this sample. The fixture probe is post hoc with four intents and is sensitive to the model. A zero-containing interval does not establish equivalence.

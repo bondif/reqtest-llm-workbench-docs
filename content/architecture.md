@@ -50,3 +50,7 @@ When a strict JSON schema request is rejected by the provider, the generation pa
 ## Extension points
 
 New datasets can be normalized into records with `id`, `requirement`, and optional reference fields. New prompt conditions should preserve condition labels, raw outputs, and prompt digests. New benchmark adapters should expose the unchanged service gate and per requirement fault set explicitly. Avoid changing scoring denominators without a new protocol and report schema; otherwise results from different studies can appear comparable when they are not.
+
+## Diagnostic extension
+
+The diagnostics module inspects Python source and classifies saved pytest reports. The prospective runner pairs it with collection and execution-line tracing, frozen service variants, and per-suite JSON records. See [Diagnostic protocol](diagnostics.md).

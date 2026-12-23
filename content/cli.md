@@ -58,3 +58,7 @@ Neither selector sees mutant outcomes during selection. This avoids directly cho
 ## Secrets and operational checks
 
 Prefer the `GROQ_API_KEY` environment variable over the `--api-key` option, which can reveal a key in process listings or command history. The CLI offers a bounded inference guard for supported Groq models. Run `reqtest budget --help` to inspect its operational controls. Keep credentials out of saved artifacts and version control.
+
+## Source and runtime diagnostics
+
+Use reqtest diagnose with a source path, optional requirement ID, and a paired pytest-output log and return code. The optional strict flag on select-fallback and select-portfolio requires actual passing-test evidence. See [Diagnostic protocol](diagnostics.md).

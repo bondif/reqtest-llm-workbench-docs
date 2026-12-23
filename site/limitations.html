@@ -13,13 +13,14 @@
 <a class="nav-link" href="data.html">Data and artifacts</a>
 <a class="nav-link" href="generation.html">Generation methods</a>
 <a class="nav-link" href="measurement.html">Measurement</a>
+<a class="nav-link" href="diagnostics.html">Diagnostic protocol</a>
 <a class="nav-link" href="benchmarks.html">Benchmark adapters</a>
 <a class="nav-link" href="studies.html">Saved studies</a>
 <a class="nav-link" href="review.html">Failure analysis</a>
 <a class="nav-link" href="development.html">Development</a>
 <a class="nav-link active" href="limitations.html" aria-current="page">Limitations</a></nav>
 <div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
-<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / LIMITATIONS</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e7a060ba4cd8bc89adba85430a3bbce698d750d3">Source revision e7a060b ↗</a></header>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / LIMITATIONS</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/1a3f13a1cbaaaaf230cbdf031317f9fe91ca8f9a">Source revision 1a3f13a ↗</a></header>
 <main id="content" class="content"><h1 id="limitations-and-interpretation">Limitations and interpretation<a class="headerlink" href="#limitations-and-interpretation" title="Permanent link">&para;</a></h1>
 <p>ReqTest is a working research tool, but its current evidence has clear boundaries. This page collects them in one place so readers can decide which conclusions are supported and which require a new experiment.</p>
 <h2 id="structural-proxies-are-limited">Structural proxies are limited<a class="headerlink" href="#structural-proxies-are-limited" title="Permanent link">&para;</a></h2>
@@ -33,5 +34,7 @@
 <h2 id="uncertainty-is-exploratory">Uncertainty is exploratory<a class="headerlink" href="#uncertainty-is-exploratory" title="Permanent link">&para;</a></h2>
 <p>Three independent generations on one FastAPI service offer a small look at run variability. Their exploratory two stage interval includes zero. The contract comparison intervals across three services also include zero and use different samples. Reusing requirement intents in revised wording can make a sample less independent than its row count suggests. Prospective sampling and frozen protocols are needed for stronger inference.</p>
 <h2 id="external-validation-remains-open">External validation remains open<a class="headerlink" href="#external-validation-remains-open" title="Permanent link">&para;</a></h2>
-<p>The project has saved artifacts, a runnable package, and automated checks. It has not yet established independent adoption or a blinded human oracle assessment for the selected cases. A stronger future study would compare complete runnable systems on new services with matched inference conditions, require executed assertions, and publish independent adjudication of ambiguous mutants. The current documentation reports limitations alongside findings rather than converting missing evidence into a positive claim.</p><div class="page-nav"><a href="development.html">← Development</a><span></span></div></main>
+<p>The project has saved artifacts, a runnable package, and automated checks. It has not yet established independent adoption or a blinded human oracle assessment for the selected cases. A stronger future study would compare complete runnable systems on new services with matched inference conditions, require executed assertions, and publish independent adjudication of ambiguous mutants. The current documentation reports limitations alongside findings rather than converting missing evidence into a positive claim.</p>
+<h2 id="prospective-scope">Prospective scope<a class="headerlink" href="#prospective-scope" title="Permanent link">&para;</a></h2>
+<p>The new comparison uses eight convenience-sampled intents and two small tutorial services. Author-written reference tests passed all seeded mutants, but independent semantic assessment and real defects are still missing. The services and public tutorial material may have appeared in model training. The observed assertion sites are a proxy; the main strict gate accepted the same count as a zero exit in this sample. The fixture probe is post hoc with four intents and is sensitive to the model. A zero-containing interval does not establish equivalence.</p><div class="page-nav"><a href="development.html">← Development</a><span></span></div></main>
 <footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

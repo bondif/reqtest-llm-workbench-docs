@@ -13,13 +13,14 @@
 <a class="nav-link" href="data.html">Data and artifacts</a>
 <a class="nav-link" href="generation.html">Generation methods</a>
 <a class="nav-link" href="measurement.html">Measurement</a>
+<a class="nav-link" href="diagnostics.html">Diagnostic protocol</a>
 <a class="nav-link" href="benchmarks.html">Benchmark adapters</a>
 <a class="nav-link" href="studies.html">Saved studies</a>
 <a class="nav-link" href="review.html">Failure analysis</a>
 <a class="nav-link active" href="development.html" aria-current="page">Development</a>
 <a class="nav-link" href="limitations.html">Limitations</a></nav>
 <div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
-<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / DEVELOPMENT</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e7a060ba4cd8bc89adba85430a3bbce698d750d3">Source revision e7a060b ↗</a></header>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / DEVELOPMENT</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/1a3f13a1cbaaaaf230cbdf031317f9fe91ca8f9a">Source revision 1a3f13a ↗</a></header>
 <main id="content" class="content"><h1 id="development-and-maintenance">Development and maintenance<a class="headerlink" href="#development-and-maintenance" title="Permanent link">&para;</a></h1>
 <p>This page is for maintainers of ReqTest and the separate documentation repository. The software and docs have different release cycles. Keep claims synchronized with the software commit cited at the top of every page.</p>
 <h2 id="software-checkout">Software checkout<a class="headerlink" href="#software-checkout" title="Permanent link">&para;</a></h2>
@@ -44,5 +45,12 @@ python -m http.server 8000 --directory site
 <h2 id="github-pages-release">GitHub Pages release<a class="headerlink" href="#github-pages-release" title="Permanent link">&para;</a></h2>
 <p>This documentation repository has its own Git history. Create its GitHub remote when ready, push <code>main</code>, and choose <strong>GitHub Actions</strong> as the Pages build source in repository settings. <code>.github/workflows/pages.yml</code> installs the pinned renderer, builds the static site, and deploys <code>site/</code>. Relative links work under a project path, so no final URL is needed in source. After deployment, verify the live Pages URL and then add it to the software README and the manuscript. Those cross repository updates are intentionally deferred until the URL exists.</p>
 <h2 id="content-review-checklist">Content review checklist<a class="headerlink" href="#content-review-checklist" title="Permanent link">&para;</a></h2>
-<p>Confirm every command against <code>reqtest --help</code> at the pinned software revision. Check that screenshots still represent the current UI. Verify citations and study numbers against saved artifacts, not only prose summaries. Keep the limitation that structural and executable results come from different corpora visible near any summary table. Do not include API keys, local user paths, raw private data, or the paper source in this documentation repository.</p><div class="page-nav"><a href="review.html">← Failure analysis</a><a href="limitations.html">Limitations →</a></div></main>
+<p>Confirm every command against <code>reqtest --help</code> at the pinned software revision. Check that screenshots still represent the current UI. Verify citations and study numbers against saved artifacts, not only prose summaries. Keep the limitation that structural and executable results come from different corpora visible near any summary table. Do not include API keys, local user paths, raw private data, or the paper source in this documentation repository.</p>
+<h2 id="verify-diagnostic-artifacts">Verify diagnostic artifacts<a class="headerlink" href="#verify-diagnostic-artifacts" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">python evaluation/audit_legacy_diagnostics.py --check
+python evaluation/prospective/verify_artifacts.py --out results/prospective-diagnostic --check
+python evaluation/prospective/analyze.py --out results/prospective-diagnostic
+python evaluation/prospective/analyze_followup.py --parent results/prospective-diagnostic
+</code></pre>
+<p>Use a fresh output directory for new generated runs. Offline analysis uses no provider key.</p><div class="page-nav"><a href="review.html">← Failure analysis</a><a href="limitations.html">Limitations →</a></div></main>
 <footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>
