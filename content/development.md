@@ -52,3 +52,14 @@ python evaluation/prospective/analyze_followup.py --parent results/prospective-d
 ~~~
 
 Use a fresh output directory for new generated runs. Offline analysis uses no provider key.
+
+## Supplementary evidence reconstruction
+
+From the main source repository, verify the supplementary artifact and regenerate manuscript table rows and figure sources:
+
+~~~bash
+python evaluation/prospective/verify_artifacts.py --out results/supplementary-evidence --check
+python evaluation/rebuild_paper_artifacts.py --out results/supplementary-evidence/paper-artifacts
+~~~
+
+The complete [guide](https://github.com/bondif/reqtest-llm-workbench/blob/f7f84451866d600a7c6252653014ab07130a9cf6/results/supplementary-evidence/README.md) specifies the optional analysis dependencies, replay steps and exact Mermaid JS hash.

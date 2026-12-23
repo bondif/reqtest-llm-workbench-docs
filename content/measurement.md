@@ -45,3 +45,14 @@ s_strict = g × a × (sum h(m)) / number of listed mutants
 ~~~
 
 All planned suites remain in the denominator. A mutant process crash, timeout or collection error is recorded and receives no assertion kill credit. An explicit assertion still requires independent semantic review to establish that it checks the requirement. In the prospective study, bootstrap intervals retain all repeats, both wording variants, and both models while resampling intents within the two fixed services. There are eight intents, so intervals are descriptive.
+
+
+## Sensitivity analysis of suite-level gating
+
+On the original 384-suite archive, the strict score credited 473/768 suite-mutant pairs (61.59%). All four mutant setup errors enter the denominator and receive zero credit. Counting those errors as detections instead gives 477/768 (62.11%).
+
+The additional matched-node replay retained the same generated suites and environment. Reference setup, call and teardown must pass with an observed assertion site in the same test's call. A mutant is credited only if a matching eligible test node raises an actual assertion exception. Suites execute in their original order, preserving possible state interactions. Eligible tests were found for 277 suites; 245 original strict-pass suites retained 473 detections, and 22 rejected suites added 31 detections. The sensitivity score is 504/768 (65.63%). The primary score remains unchanged.
+
+## Small-cluster uncertainty
+
+Exact paired sign-flip tests enumerate all 256 assignments for each contrast, conditioning on sign exchangeability. Leave-one-intent-out estimates give equal weight to the remaining intent means within each fixed service. The wording contrast is +46.61 points (unadjusted exact p = 0.03125, Holm p = 0.250 across eight contrasts); the leave-one-out range is +43.32 to +50.26 points. The four-intent fixture follow-up has exact p = 0.500. A descriptive REML model uses service and nested intent random intercepts and confirms the balanced marginal contrast estimates. Two services and eight intents are insufficient for population-level inference, and the wording contrast confounds fixture information and behavioral specification.

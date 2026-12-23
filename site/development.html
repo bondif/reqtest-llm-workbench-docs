@@ -20,7 +20,7 @@
 <a class="nav-link active" href="development.html" aria-current="page">Development</a>
 <a class="nav-link" href="limitations.html">Limitations</a></nav>
 <div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
-<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / DEVELOPMENT</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/2b45e24adce0d9b00756ae10431a35a9336d2fcf">Source revision 2b45e24 ↗</a></header>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / DEVELOPMENT</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/f7f84451866d600a7c6252653014ab07130a9cf6">Source revision f7f8445 ↗</a></header>
 <main id="content" class="content"><h1 id="development-and-maintenance">Development and maintenance<a class="headerlink" href="#development-and-maintenance" title="Permanent link">&para;</a></h1>
 <p>This page is for maintainers of ReqTest and the separate documentation repository. The software and docs have different release cycles. Keep claims synchronized with the software commit cited at the top of every page.</p>
 <h2 id="software-checkout">Software checkout<a class="headerlink" href="#software-checkout" title="Permanent link">&para;</a></h2>
@@ -52,5 +52,11 @@ python evaluation/prospective/verify_artifacts.py --out results/prospective-diag
 python evaluation/prospective/analyze.py --out results/prospective-diagnostic
 python evaluation/prospective/analyze_followup.py --parent results/prospective-diagnostic
 </code></pre>
-<p>Use a fresh output directory for new generated runs. Offline analysis uses no provider key.</p><div class="page-nav"><a href="review.html">← Failure analysis</a><a href="limitations.html">Limitations →</a></div></main>
+<p>Use a fresh output directory for new generated runs. Offline analysis uses no provider key.</p>
+<h2 id="supplementary-evidence-reconstruction">Supplementary evidence reconstruction<a class="headerlink" href="#supplementary-evidence-reconstruction" title="Permanent link">&para;</a></h2>
+<p>From the main source repository, verify the supplementary artifact and regenerate manuscript table rows and figure sources:</p>
+<pre><code class="language-bash">python evaluation/prospective/verify_artifacts.py --out results/supplementary-evidence --check
+python evaluation/rebuild_paper_artifacts.py --out results/supplementary-evidence/paper-artifacts
+</code></pre>
+<p>The complete <a href="https://github.com/bondif/reqtest-llm-workbench/blob/f7f84451866d600a7c6252653014ab07130a9cf6/results/supplementary-evidence/README.md">guide</a> specifies the optional analysis dependencies, replay steps and exact Mermaid JS hash.</p><div class="page-nav"><a href="review.html">← Failure analysis</a><a href="limitations.html">Limitations →</a></div></main>
 <footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

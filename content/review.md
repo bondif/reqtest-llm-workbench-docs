@@ -1,6 +1,6 @@
 # Failure analysis and human review
 
-Aggregate scores hide different reasons for failure. The three examples below were selected **after** inspecting the saved outcomes to illustrate distinct mechanisms. A later systematic audit counts the observable failure categories across 330 generated saved suites. The source files and checks are indexed in the software repository's [evidence analysis](https://github.com/bondif/reqtest-llm-workbench/blob/2b45e24adce0d9b00756ae10431a35a9336d2fcf/results/evidence-analysis.md).
+Aggregate scores hide different reasons for failure. The three examples below were selected **after** inspecting the saved outcomes to illustrate distinct mechanisms. A later systematic audit counts the observable failure categories across 330 generated saved suites. The source files and checks are indexed in the software repository's [evidence analysis](https://github.com/bondif/reqtest-llm-workbench/blob/f7f84451866d600a7c6252653014ab07130a9cf6/results/evidence-analysis.md).
 
 ## Case 1: no extracted test code
 
@@ -34,4 +34,18 @@ The legacy generated archives have 257 strict reference passes, 45 assertion fai
 
 The prospective diagnostic identified 83 reference failures with HTTP 500 evidence, entirely within the less explicit FastAPI cases. The tutorial uses three seeded identifiers and provides no enumeration route. A post-hoc fixture-context probe is described in the [saved studies](studies.md).
 
-The second automated RAITG reviewer pass produced a weighted Cohen kappa of 0.370 with the first reviewer; this is model-to-model agreement. Independent human review remains outstanding. The prospective [unscored reviewer packet](https://github.com/bondif/reqtest-llm-workbench/blob/2b45e24adce0d9b00756ae10431a35a9336d2fcf/results/prospective-diagnostic/review-packet.csv) includes 128 anonymous candidate tests. Each intent, wording, model and condition contributes one uniformly chosen repeat; keep the key away from reviewers. Independently rate mutant relevance as clear, ambiguous or unsupported for each wording. The author-written reference tests only establish calibration.
+Independent human semantic assessment remains outstanding. The prospective [unscored reviewer packet](https://github.com/bondif/reqtest-llm-workbench/blob/f7f84451866d600a7c6252653014ab07130a9cf6/results/prospective-diagnostic/review-packet.csv) includes 128 anonymous candidate tests. Each intent, wording, model and condition contributes one uniformly chosen repeat; keep the key away from reviewers. Independently rate mutant relevance as clear, ambiguous or unsupported for each wording. The author-written reference tests only establish calibration.
+
+
+## Legacy classifier consistency analysis
+
+A fixed seed (47219) selected 40 of 330 reference records and 40 of 519 benchmark-credited mutant records uniformly without replacement in two separate samples. Two separately prompted Groq GPT-OSS models assessed the same 80 anonymous packets without classifier labels. The rubric is operational: determine reference status and strict gate, and determine assertion-supported mutant credit. Model responses were recorded in JSON. One 20B response out of 160 total requested ratings had an invalid null credit field and was retained as invalid.
+
+| Evidence | Classifier vs 20B | Classifier vs 120B | Between models |
+| --- | ---: | ---: | ---: |
+| Reference status | 39/40 | 40/40 | 39/40 |
+| Strict gate | 40/40 | 40/40 | 40/40 |
+| Mutant status | 38/39 | 38/40 | 39/39 |
+| Mutant credit | 38/39 | 40/40 | 38/39 |
+
+The between-model reference-status Cohen kappa was 0.926. The between-model mutant-credit kappa was zero because one model credited every valid paired record, illustrating the prevalence imbalance. One model returned an internally inconsistent mutant credit classification. The automated consistency results do not establish human annotation agreement or semantic oracle correctness. The raw evidence, all responses, disagreement analysis and empty manual-review label template are in the [supplementary evidence](https://github.com/bondif/reqtest-llm-workbench/blob/f7f84451866d600a7c6252653014ab07130a9cf6/results/supplementary-evidence/README.md).

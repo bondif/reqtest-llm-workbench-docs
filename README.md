@@ -17,4 +17,4 @@ Open `http://127.0.0.1:8000`. The site uses relative paths, so it works at a Git
 
 Create a GitHub repository for this directory and push its `main` branch. In the repository settings, enable Pages with **GitHub Actions** as the build and deployment source. The included workflow builds and publishes `site/` whenever `main` changes. Add the resulting Pages URL to the software repository and manuscript once it is available.
 
-The docs describe ReqTest version `0.1.0` and the saved evidence package at software commit `2b45e24adce0d9b00756ae10431a35a9336d2fcf`. Update the version note, links, and claims when the software changes. The docs site does not contain the full benchmark datasets, API credentials, or the manuscript.
+The docs describe ReqTest version `0.1.0` and the saved evidence package at software commit `f7f84451866d600a7c6252653014ab07130a9cf6`. Update the version note, links, and claims when the software changes. The docs site does not contain the full benchmark datasets, API credentials, or the manuscript.
