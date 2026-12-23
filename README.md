@@ -1,6 +1,6 @@
 # ReqTest documentation
 
-This is the separate documentation repository for ReqTest. It contains the source chapters in `content/` and a ready to serve static site in `site/`. The scientific manuscript remains outside this repository.
+This is the documentation repository for [ReqTest](https://github.com/bondif/reqtest-llm-workbench). It contains the source chapters in `content/` and a ready to serve static site in `site/`. The scientific manuscript remains outside this repository.
 
 ## Local build
 
