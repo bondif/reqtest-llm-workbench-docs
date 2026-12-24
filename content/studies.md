@@ -1,6 +1,6 @@
 # Saved studies
 
-The software repository retains protocols, generated artifacts, raw or derived outcomes, and analysis scripts. This page is an index and descriptive summary. Start with the [reproducibility map](https://github.com/bondif/reqtest-llm-workbench/blob/99e97fbe00d36091cc9aa121263f43a876aadcc5/REPRODUCIBILITY.md), then read each protocol before interpreting a table row. No new inference is needed to inspect the saved files.
+The software repository retains protocols, generated artifacts, raw or derived outcomes, and analysis scripts. This page is an index and descriptive summary. Start with the [reproducibility map](https://github.com/bondif/reqtest-llm-workbench/blob/e71891925919a583fb16f421f352940671cbff56/REPRODUCIBILITY.md), then read each protocol before interpreting a table row. No new inference is needed to inspect the saved files.
 
 ## Evidence matrix
 
@@ -10,7 +10,7 @@ Run the following from the software repository root to reproduce the cross study
 python evaluation/build_evidence_matrix.py --check
 ```
 
-The command checks the committed [machine readable matrix](https://github.com/bondif/reqtest-llm-workbench/blob/99e97fbe00d36091cc9aa121263f43a876aadcc5/results/evidence-matrix.json) against twelve hashed input files. The accompanying [analysis](https://github.com/bondif/reqtest-llm-workbench/blob/99e97fbe00d36091cc9aa121263f43a876aadcc5/results/evidence-analysis.md) names the selected failure examples and their source files. This is a reanalysis of saved outputs, not a fresh benchmark run.
+The command checks the committed [machine readable matrix](https://github.com/bondif/reqtest-llm-workbench/blob/e71891925919a583fb16f421f352940671cbff56/results/evidence-matrix.json) against twelve hashed input files. The accompanying [analysis](https://github.com/bondif/reqtest-llm-workbench/blob/e71891925919a583fb16f421f352940671cbff56/results/evidence-analysis.md) names the selected failure examples and their source files. This is a reanalysis of saved outputs, not a fresh benchmark run.
 
 | Study | ReqTest traceable | Comparator | Stronger reference where available |
 | --- | --- | --- | --- |
@@ -101,7 +101,7 @@ See [scoring experiments](scoring.md) for paired intervals, the controlled fixtu
 | 120b precise | 23/24; 93.75% | 18/24; 75.00% | 21/24; 83.33% | 20/24; 83.33% |
 | 120b vague | 13/24; 50.00% | 13/24; 45.83% | 8/24; 31.25% | 8/24; 31.25% |
 
-All original strict prompt contrasts and the overall model contrast have descriptive intervals spanning zero. The precise and less explicit cases scored 84.90% and 38.28%, respectively, difference 46.61 points [38.54, 54.69]. There are 34 repeat groups with variable scores out of 128. The service sample is small. Full paired contrasts and all service-level cells are in the [result summary](https://github.com/bondif/reqtest-llm-workbench/blob/99e97fbe00d36091cc9aa121263f43a876aadcc5/results/prospective-diagnostic/summary.json).
+All original strict prompt contrasts and the overall model contrast have descriptive intervals spanning zero. The precise and less explicit cases scored 84.90% and 38.28%, respectively, difference 46.61 points [38.54, 54.69]. There are 34 repeat groups with variable scores out of 128. The service sample is small. Full paired contrasts and all service-level cells are in the [result summary](https://github.com/bondif/reqtest-llm-workbench/blob/e71891925919a583fb16f421f352940671cbff56/results/prospective-diagnostic/summary.json).
 
 ### Post-hoc fixture availability probe
 
@@ -114,7 +114,7 @@ The first study produced 83 HTTP 500 failure records in less explicit FastAPI ca
 
 The difference is +22.92 points with a descriptive interval [-8.33, 56.25]. Model effects differed: GPT-OSS 120B changed from 0% to 50%; GPT-OSS 20B changed from 29.17% to 25%. The probe was motivated by the preceding outcomes and remains exploratory.
 
-Read the [prospective report](https://github.com/bondif/reqtest-llm-workbench/blob/99e97fbe00d36091cc9aa121263f43a876aadcc5/results/prospective-diagnostic/REPORT.md) and [reproduction guide](https://github.com/bondif/reqtest-llm-workbench/blob/99e97fbe00d36091cc9aa121263f43a876aadcc5/evaluation/prospective/README.md).
+Read the [prospective report](https://github.com/bondif/reqtest-llm-workbench/blob/e71891925919a583fb16f421f352940671cbff56/results/prospective-diagnostic/REPORT.md) and [reproduction guide](https://github.com/bondif/reqtest-llm-workbench/blob/e71891925919a583fb16f421f352940671cbff56/evaluation/prospective/README.md).
 
 ## Pilot planning
 
@@ -123,7 +123,7 @@ The completed eight-intent study is a pilot for future comparisons. For the same
 
 ## Supplementary evidence
 
-A fresh anonymous HTTPS clone verified the two original public commits, 879 original prospective checksums, and 114 tests with six optional upstream-dependent skips. The supplementary records originally released at 4ac1ec7 include a matched-node replay, exact cluster sign-flip tests and leave-one-out estimates, nested random-intercept sensitivity model, two Groq automated audit checks, exact Req2Test holdout identity verification, and a table/figure regeneration script. See the [reproduction guide](https://github.com/bondif/reqtest-llm-workbench/blob/99e97fbe00d36091cc9aa121263f43a876aadcc5/results/supplementary-evidence/README.md).
+A fresh anonymous HTTPS clone verified the two original public commits, 879 original prospective checksums, and 114 tests with six optional upstream-dependent skips. The supplementary records originally released at 4ac1ec7 include a matched-node replay, exact cluster sign-flip tests and leave-one-out estimates, nested random-intercept sensitivity model, two Groq automated audit checks, exact Req2Test holdout identity verification, and a table/figure regeneration script. See the [reproduction guide](https://github.com/bondif/reqtest-llm-workbench/blob/e71891925919a583fb16f421f352940671cbff56/results/supplementary-evidence/README.md).
 
 The exact Req2Test Parquet LFS hash matches the dataset at revision ba004b626d9e4e510faa4bf6d05a178b6837d84f. The archived 200 held-out requirements in both languages and both model studies were reproduced in their original order using seed 29 and the grouped reservoir procedure.
 

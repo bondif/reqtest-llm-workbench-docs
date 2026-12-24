@@ -53,6 +53,10 @@ python evaluation/prospective/analyze_followup.py --parent results/prospective-d
 
 Use a fresh output directory for new generated runs. Offline analysis uses no provider key.
 
+## Working with the archive
+
+The [reproduction map](https://github.com/bondif/reqtest-llm-workbench/blob/e71891925919a583fb16f421f352940671cbff56/REPRODUCIBILITY.md) lists the offline commands and inputs for each analysis. The saved logs use relative paths. For the original automated classification inputs, use the snapshot linked in that map. Service replay uses saved tests in an isolated container. Only generating fresh outputs requires a model endpoint.
+
 ## Supplementary evidence reconstruction
 
 From the main source repository, verify the supplementary artifact and regenerate the numerical rows of Tables 3 through 8 and both figure sources:
@@ -68,4 +72,4 @@ python evaluation/prospective/verify_artifacts.py --out results/candidate-analys
 python evaluation/rebuild_paper_artifacts.py --out results/supplementary-evidence/paper-artifacts
 ~~~
 
-The complete [guide](https://github.com/bondif/reqtest-llm-workbench/blob/99e97fbe00d36091cc9aa121263f43a876aadcc5/results/supplementary-evidence/README.md) specifies the archived input for each table, the optional analysis dependencies, replay steps and exact Mermaid JS hash. Table 1 compares protocols qualitatively. Table 2 describes the reference decisions. Table 5 and the Qwen panel of Table 6 use candidate-analysis/summary.json. This file also records variation across calls and the weights at which prompt scores tie. Supplementary Tables S1 through S4 cover RAITG, Req2Test and original cells by model and wording. Table 8 is derived from cluster_sensitivity.json, which cluster_sensitivity.py regenerates from the prospective archive.
+The complete [guide](https://github.com/bondif/reqtest-llm-workbench/blob/e71891925919a583fb16f421f352940671cbff56/results/supplementary-evidence/README.md) specifies the archived input for each table, the optional analysis dependencies, replay steps and exact Mermaid JS hash. Table 1 compares protocols qualitatively. Table 2 describes the reference decisions. Table 5 and the Qwen panel of Table 6 use candidate-analysis/summary.json. This file also records variation across calls and the weights at which prompt scores tie. Supplementary Tables S1 through S4 cover RAITG, Req2Test and original cells by model and wording. Table 8 is derived from cluster_sensitivity.json, which cluster_sensitivity.py regenerates from the prospective archive.

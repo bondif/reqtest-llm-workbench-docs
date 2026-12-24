@@ -66,4 +66,4 @@ The strict plugin checks failed call reports for `AssertionError` text and the r
 
 The prospective study directory contains the pinned two-service source code and third-party licenses, reference tests, intent-specific mutations, exact prompt conditions, frozen schedule, Docker setup, generation and execution scripts and a blinded review packet. A fresh service process is used per test execution. The test runner is isolated from external networks and no model credentials are provided to the containers.
 
-See the [saved studies](studies.md) and the [reproduction guide](https://github.com/bondif/reqtest-llm-workbench/blob/99e97fbe00d36091cc9aa121263f43a876aadcc5/evaluation/prospective/README.md) for inspection, replay and intentional regeneration commands.
+See the [saved studies](studies.md) and the [reproduction guide](https://github.com/bondif/reqtest-llm-workbench/blob/e71891925919a583fb16f421f352940671cbff56/evaluation/prospective/README.md) for inspection, replay and intentional regeneration commands.
