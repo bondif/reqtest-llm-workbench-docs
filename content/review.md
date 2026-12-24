@@ -1,6 +1,6 @@
 # Failure analysis and human review
 
-Aggregate scores hide different reasons for failure. The three examples below were selected **after** inspecting the saved outcomes to illustrate distinct mechanisms. A later systematic audit counts the observable failure categories across 330 generated saved suites. The source files and checks are indexed in the software repository's [evidence analysis](https://github.com/bondif/reqtest-llm-workbench/blob/e034f53252e87151d1594b85d2ec403828722956/results/evidence-analysis.md).
+Aggregate scores hide different reasons for failure. The three examples below were selected **after** inspecting the saved outcomes to illustrate distinct mechanisms. A later systematic audit counts the observable failure categories across 330 generated saved suites. The source files and checks are indexed in the software repository's [evidence analysis](https://github.com/bondif/reqtest-llm-workbench/blob/99e97fbe00d36091cc9aa121263f43a876aadcc5/results/evidence-analysis.md).
 
 ## Case 1: no extracted test code
 
@@ -34,7 +34,7 @@ The legacy generated archives have 257 strict reference passes, 45 assertion fai
 
 The prospective diagnostic identified 83 reference failures with HTTP 500 evidence, entirely within the less explicit FastAPI cases. The tutorial uses three seeded identifiers and provides no enumeration route. A post-hoc fixture-context probe is described in the [saved studies](studies.md).
 
-Independent human semantic assessment remains outstanding. The prospective [unscored reviewer packet](https://github.com/bondif/reqtest-llm-workbench/blob/e034f53252e87151d1594b85d2ec403828722956/results/prospective-diagnostic/review-packet.csv) includes 128 anonymous candidate tests. Each intent, wording, model and condition contributes one uniformly chosen repeat; keep the key away from reviewers. Independently rate mutant relevance as clear, ambiguous or unsupported for each wording. The author-written reference tests only establish calibration.
+Independent human semantic assessment remains outstanding. The prospective [unscored reviewer packet](https://github.com/bondif/reqtest-llm-workbench/blob/99e97fbe00d36091cc9aa121263f43a876aadcc5/results/prospective-diagnostic/review-packet.csv) includes 128 anonymous candidate tests. Each intent, wording, model and condition contributes one uniformly chosen repeat; keep the key away from reviewers. Independently rate mutant relevance as clear, ambiguous or unsupported for each wording. The author-written reference tests only establish calibration.
 
 
 ## Legacy classifier consistency analysis
@@ -48,4 +48,4 @@ A fixed seed (47219) selected 40 of 330 reference records and 40 of 519 benchmar
 | Mutant status | 38/39 | 38/40 | 39/39 |
 | Mutant credit | 38/39 | 40/40 | 38/39 |
 
-The between-model reference-status Cohen kappa was 0.926. The between-model mutant-credit kappa was zero because one model credited every valid paired record, illustrating the prevalence imbalance. One model returned an internally inconsistent mutant credit classification. The automated consistency results do not establish human annotation agreement or semantic oracle correctness. The raw evidence, all responses, disagreement analysis and empty manual-review label template are in the [supplementary evidence](https://github.com/bondif/reqtest-llm-workbench/blob/e034f53252e87151d1594b85d2ec403828722956/results/supplementary-evidence/README.md).
+The between-model reference-status Cohen kappa was 0.926. The between-model mutant-credit kappa was zero because one model credited every valid paired record, illustrating the prevalence imbalance. One model returned an internally inconsistent mutant credit classification. The automated consistency results do not establish human annotation agreement or semantic oracle correctness. The raw evidence, all responses, disagreement analysis and empty manual-review label template are in the [supplementary evidence](https://github.com/bondif/reqtest-llm-workbench/blob/99e97fbe00d36091cc9aa121263f43a876aadcc5/results/supplementary-evidence/README.md).

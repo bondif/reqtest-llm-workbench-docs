@@ -46,12 +46,13 @@ The selector uses the original-service result only. Mutant outcomes do not influ
 
 ## Reference decisions
 
-Assume a passing test has clean setup and teardown and reaches a recognized assertion in its call. Assume exit zero where no failure occurs.
+An ordinary passing test has clean setup and teardown. The strict gate g does not require a trace. A separate indicator a records whether any recognized assertion site was reached during a call. Unless stated otherwise, passing tests below reached such a site. Assume exit zero where no failure occurs.
 
 | File contents | Strict gate | Eligible for matching |
 | --- | --- | --- |
 | Pass and skip | Accept | Passing test |
 | Pass and expected failure | Accept | Passing test |
+| Pass without any traced assertion | Accept, zero strict credit | None |
 | Only skips or expected failures | Reject | None |
 | Setup assertion fails on the only test | Reject | None |
 | Pass and failing sibling | Reject | Passing test |
@@ -65,4 +66,4 @@ The strict plugin checks failed call reports for `AssertionError` text and the r
 
 The prospective study directory contains the pinned two-service source code and third-party licenses, reference tests, intent-specific mutations, exact prompt conditions, frozen schedule, Docker setup, generation and execution scripts and a blinded review packet. A fresh service process is used per test execution. The test runner is isolated from external networks and no model credentials are provided to the containers.
 
-See the [saved studies](studies.md) and the [reproduction guide](https://github.com/bondif/reqtest-llm-workbench/blob/e034f53252e87151d1594b85d2ec403828722956/evaluation/prospective/README.md) for inspection, replay and intentional regeneration commands.
+See the [saved studies](studies.md) and the [reproduction guide](https://github.com/bondif/reqtest-llm-workbench/blob/99e97fbe00d36091cc9aa121263f43a876aadcc5/evaluation/prospective/README.md) for inspection, replay and intentional regeneration commands.
