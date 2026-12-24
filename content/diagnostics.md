@@ -44,12 +44,25 @@ reqtest select-portfolio --run results/first --run results/second --service fast
 
 The selector uses the original-service result only. Mutant outcomes do not influence selection.
 
+## Reference decisions
+
+Assume a passing test has clean setup and teardown and reaches a recognized assertion in its call. Assume exit zero where no failure occurs.
+
+| File contents | Strict gate | Eligible for matching |
+| --- | --- | --- |
+| Pass and skip | Accept | Passing test |
+| Pass and expected failure | Accept | Passing test |
+| Only skips or expected failures | Reject | None |
+| Setup assertion fails on the only test | Reject | None |
+| Pass and failing sibling | Reject | Passing test |
+| Pass and unexpected success | Reject | Ordinary pass |
+
 ## Matching individual tests
 
-The strict plugin checks failed call reports for `AssertionError` text and the runner also recognizes terminal assertion markers. Matched replay checks the actual exception type. Both use the original suite order. A node qualifies if setup, call and teardown pass on the original service, no expected failure applies and its call reaches a recognized assertion site. Credit a mutant once if a qualifying node with the same pytest identity has an unexpected assertion exception during its mutant call. A fixture failure alone earns no credit. For a recovered node, rerun it separately to check state dependencies before reuse. The [scoring experiments](scoring.md) show when these rules change an evaluation.
+The strict plugin checks failed call reports for `AssertionError` text and the runner also recognizes terminal assertion markers. Matched replay checks the actual exception type. Keep the frozen text rule for historical strict results. For new protocols with both signals, prefer the recorded call exception type and retain disagreements. Both use the original suite order. The strict reference trace can come from a different test than the mutant failure. Matching an identity need not match a predicate or execution path. A node qualifies if setup, call and teardown pass on the original service, no expected failure applies and its call reaches a recognized assertion site. Credit a mutant once if a qualifying node with the same pytest identity has an unexpected assertion exception during its mutant call. A fixture failure alone earns no credit. For a recovered node, rerun it separately to check state dependencies before reuse. The [scoring experiments](scoring.md) show when these rules change an evaluation.
 
 ## Executable study workflow
 
 The prospective study directory contains the pinned two-service source code and third-party licenses, reference tests, intent-specific mutations, exact prompt conditions, frozen schedule, Docker setup, generation and execution scripts and a blinded review packet. A fresh service process is used per test execution. The test runner is isolated from external networks and no model credentials are provided to the containers.
 
-See the [saved studies](studies.md) and the [reproduction guide](https://github.com/bondif/reqtest-llm-workbench/blob/08a52deb5fadab526e24bc48f354bb927a4e2525/evaluation/prospective/README.md) for inspection, replay and intentional regeneration commands.
+See the [saved studies](studies.md) and the [reproduction guide](https://github.com/bondif/reqtest-llm-workbench/blob/e034f53252e87151d1594b85d2ec403828722956/evaluation/prospective/README.md) for inspection, replay and intentional regeneration commands.

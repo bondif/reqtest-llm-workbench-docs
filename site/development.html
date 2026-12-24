@@ -21,7 +21,7 @@
 <a class="nav-link active" href="development.html" aria-current="page">Development</a>
 <a class="nav-link" href="limitations.html">Limitations</a></nav>
 <div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
-<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / DEVELOPMENT</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/08a52deb5fadab526e24bc48f354bb927a4e2525">Source revision 08a52de ↗</a></header>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / DEVELOPMENT</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e034f53252e87151d1594b85d2ec403828722956">Source revision e034f53 ↗</a></header>
 <main id="content" class="content"><h1 id="development-and-maintenance">Development and maintenance<a class="headerlink" href="#development-and-maintenance" title="Permanent link">&para;</a></h1>
 <p>This page is for maintainers of ReqTest and the separate documentation repository. The software and docs have different release cycles. Keep claims synchronized with the software commit cited at the top of every page.</p>
 <h2 id="software-checkout">Software checkout<a class="headerlink" href="#software-checkout" title="Permanent link">&para;</a></h2>
@@ -55,13 +55,15 @@ python evaluation/prospective/analyze_followup.py --parent results/prospective-d
 </code></pre>
 <p>Use a fresh output directory for new generated runs. Offline analysis uses no provider key.</p>
 <h2 id="supplementary-evidence-reconstruction">Supplementary evidence reconstruction<a class="headerlink" href="#supplementary-evidence-reconstruction" title="Permanent link">&para;</a></h2>
-<p>From the main source repository, verify the supplementary artifact and regenerate the numerical rows of Tables 2 through 8 and both figure sources:</p>
+<p>From the main source repository, verify the supplementary artifact and regenerate the numerical rows of Tables 3 through 8 and both figure sources:</p>
 <pre><code class="language-bash">python evaluation/prospective/verify_artifacts.py --out results/supplementary-evidence --check
 python evaluation/prospective/extension_analysis.py --out results/extensions/analysis.json
 python evaluation/prospective/verify_artifacts.py --out results/extensions --check
 python evaluation/prospective/scoring_sensitivity.py --out results/scoring-sensitivity/summary.json
 python evaluation/prospective/verify_artifacts.py --out results/scoring-sensitivity --check
+python evaluation/prospective/candidate_limits.py --out results/candidate-analysis
+python evaluation/prospective/verify_artifacts.py --out results/candidate-analysis --check
 python evaluation/rebuild_paper_artifacts.py --out results/supplementary-evidence/paper-artifacts
 </code></pre>
-<p>The complete <a href="https://github.com/bondif/reqtest-llm-workbench/blob/08a52deb5fadab526e24bc48f354bb927a4e2525/results/supplementary-evidence/README.md">guide</a> specifies the archived input for each table, the optional analysis dependencies, replay steps and exact Mermaid JS hash. Table 1 compares protocols qualitatively. Table 8 is derived from cluster_sensitivity.json, which cluster_sensitivity.py regenerates from the prospective archive.</p><div class="page-nav"><a href="review.html">← Failure analysis</a><a href="limitations.html">Limitations →</a></div></main>
+<p>The complete <a href="https://github.com/bondif/reqtest-llm-workbench/blob/e034f53252e87151d1594b85d2ec403828722956/results/supplementary-evidence/README.md">guide</a> specifies the archived input for each table, the optional analysis dependencies, replay steps and exact Mermaid JS hash. Table 1 compares protocols qualitatively. Table 2 describes the reference decisions. Table 5 uses candidate-analysis/summary.json. Supplementary Tables S1 through S4 cover RAITG, Req2Test and original cells by model and wording. Table 8 is derived from cluster_sensitivity.json, which cluster_sensitivity.py regenerates from the prospective archive.</p><div class="page-nav"><a href="review.html">← Failure analysis</a><a href="limitations.html">Limitations →</a></div></main>
 <footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>
