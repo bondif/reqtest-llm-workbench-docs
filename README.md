@@ -15,6 +15,6 @@ Open `http://127.0.0.1:8000`. The site uses relative paths, so it works at a Git
 
 ## GitHub Pages
 
-Create a GitHub repository for this directory and push its `main` branch. In the repository settings, enable Pages with **GitHub Actions** as the build and deployment source. The included workflow builds and publishes `site/` whenever `main` changes. Add the resulting Pages URL to the software repository and manuscript once it is available.
+The [published site](https://bondif.github.io/reqtest-llm-workbench-docs/) uses GitHub Pages. The workflow builds and publishes `site/` when `main` changes. Publish the matching software revision before the documentation so that links to the archived results resolve.
 
-The docs describe ReqTest version `0.1.0` and the saved evidence package at software commit `e71891925919a583fb16f421f352940671cbff56`. Update the version note, links, and claims when the software changes. The docs site does not contain the full benchmark datasets, API credentials, or the manuscript.
+The docs describe ReqTest version `0.2.0` and the saved evidence package at software commit `9c6fdeb26e25124ac445dd2778135e8c16b0febc`. Update the version note, links, and claims when the software changes. The docs site does not contain the full benchmark datasets, API credentials, or the manuscript.

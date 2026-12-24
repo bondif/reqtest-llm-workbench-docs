@@ -13,7 +13,7 @@ reqtest diagnose test_api.py --requirement-id F1
 reqtest diagnose test_api.py --requirement-id F1 --pytest-output pytest.txt --returncode 0
 ~~~
 
-The first command returns static evidence. The second also classifies a saved pytest terminal summary. Neither executes the test nor calls a model. When the log is absent or ambiguous, the strict gate fails closed.
+The first command returns static evidence. The second also classifies a saved pytest terminal summary. Both commands operate offline. A terminal report cannot recover the lines executed during a test. The second command leaves `assertion_observed` null even when the reference gate passes. Only the instrumented runner supplies the trace needed for the strict mutation score. When the log is absent or ambiguous, the strict gate fails closed.
 
 ### Structural fields
 
@@ -66,4 +66,4 @@ The strict plugin checks failed call reports for `AssertionError` text and the r
 
 The prospective study directory contains the pinned two-service source code and third-party licenses, reference tests, intent-specific mutations, exact prompt conditions, frozen schedule, Docker setup, generation and execution scripts and a blinded review packet. A fresh service process is used per test execution. The test runner is isolated from external networks and no model credentials are provided to the containers.
 
-See the [saved studies](studies.md) and the [reproduction guide](https://github.com/bondif/reqtest-llm-workbench/blob/e71891925919a583fb16f421f352940671cbff56/evaluation/prospective/README.md) for inspection, replay and intentional regeneration commands.
+See the [saved studies](studies.md) and the [reproduction guide](https://github.com/bondif/reqtest-llm-workbench/blob/9c6fdeb26e25124ac445dd2778135e8c16b0febc/evaluation/prospective/README.md) for inspection, replay and intentional regeneration commands.

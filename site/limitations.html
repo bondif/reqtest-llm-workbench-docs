@@ -3,7 +3,7 @@
 <meta name="description" content="Threats to validity and responsible interpretation"><title>Limitations · ReqTest docs</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
 <body><a class="skip" href="#content">Skip to content</a><div class="shell">
-<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.1.0</small></span></a>
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.2.0</small></span></a>
 <label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
 <div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation"><a class="nav-link" href="index.html">Start here</a>
 <a class="nav-link" href="quickstart.html">Quick start</a>
@@ -21,7 +21,7 @@
 <a class="nav-link" href="development.html">Development</a>
 <a class="nav-link active" href="limitations.html" aria-current="page">Limitations</a></nav>
 <div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
-<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / LIMITATIONS</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e71891925919a583fb16f421f352940671cbff56">Source revision e718919 ↗</a></header>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / LIMITATIONS</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/9c6fdeb26e25124ac445dd2778135e8c16b0febc">Source revision 9c6fdeb ↗</a></header>
 <main id="content" class="content"><h1 id="limitations-and-interpretation">Limitations and interpretation<a class="headerlink" href="#limitations-and-interpretation" title="Permanent link">&para;</a></h1>
 <p>ReqTest is a working research tool, but its current evidence has clear boundaries. This page collects them in one place so readers can decide which conclusions are supported and which require a new experiment.</p>
 <h2 id="structural-proxies-are-limited">Structural proxies are limited<a class="headerlink" href="#structural-proxies-are-limited" title="Permanent link">&para;</a></h2>
@@ -40,4 +40,4 @@
 <p>The new comparison uses eight convenience-sampled intents and two small tutorial services. Author-written reference tests passed all seeded mutants, but independent semantic assessment and real defects are still missing. The services and public tutorial material may have appeared in model training. The observed assertion sites are a proxy; the main strict gate accepted the same count as a zero exit in this sample. The fixture probe is post hoc with four intents and is sensitive to the model. A zero-containing interval does not establish equivalence.</p>
 <h2 id="scope-of-the-additional-experiments">Scope of the additional experiments<a class="headerlink" href="#scope-of-the-additional-experiments" title="Permanent link">&para;</a></h2>
 <p>The factorial reuses four FastAPI intents. Providing a suitable key isolates one particular fixture intervention. The 32 new stateful requirements share two authored services and one fault per intent. Their sample size calculation targets a twenty point difference under an assumed paired deviation. The one call per prompt design cannot estimate generation variability within these cells. The Qwen comparison changes both model and applications relative to the original design. No estimate concerns historical defect detection. See <a href="scoring.html">scoring experiments</a>.</p><div class="page-nav"><a href="development.html">← Development</a><span></span></div></main>
-<footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>
+<footer>ReqTest documentation · Software version 0.2.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

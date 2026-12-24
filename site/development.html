@@ -3,7 +3,7 @@
 <meta name="description" content="Tests, maintenance, and Pages release process"><title>Development · ReqTest docs</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
 <body><a class="skip" href="#content">Skip to content</a><div class="shell">
-<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.1.0</small></span></a>
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.2.0</small></span></a>
 <label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
 <div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation"><a class="nav-link" href="index.html">Start here</a>
 <a class="nav-link" href="quickstart.html">Quick start</a>
@@ -21,7 +21,7 @@
 <a class="nav-link active" href="development.html" aria-current="page">Development</a>
 <a class="nav-link" href="limitations.html">Limitations</a></nav>
 <div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
-<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / DEVELOPMENT</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e71891925919a583fb16f421f352940671cbff56">Source revision e718919 ↗</a></header>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / DEVELOPMENT</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/9c6fdeb26e25124ac445dd2778135e8c16b0febc">Source revision 9c6fdeb ↗</a></header>
 <main id="content" class="content"><h1 id="development-and-maintenance">Development and maintenance<a class="headerlink" href="#development-and-maintenance" title="Permanent link">&para;</a></h1>
 <p>This page is for maintainers of ReqTest and the separate documentation repository. The software and docs have different release cycles. Keep claims synchronized with the software commit cited at the top of every page.</p>
 <h2 id="software-checkout">Software checkout<a class="headerlink" href="#software-checkout" title="Permanent link">&para;</a></h2>
@@ -55,9 +55,9 @@ python evaluation/prospective/analyze_followup.py --parent results/prospective-d
 </code></pre>
 <p>Use a fresh output directory for new generated runs. Offline analysis uses no provider key.</p>
 <h2 id="working-with-the-archive">Working with the archive<a class="headerlink" href="#working-with-the-archive" title="Permanent link">&para;</a></h2>
-<p>The <a href="https://github.com/bondif/reqtest-llm-workbench/blob/e71891925919a583fb16f421f352940671cbff56/REPRODUCIBILITY.md">reproduction map</a> lists the offline commands and inputs for each analysis. The saved logs use relative paths. For the original automated classification inputs, use the snapshot linked in that map. Service replay uses saved tests in an isolated container. Only generating fresh outputs requires a model endpoint.</p>
+<p>The <a href="https://github.com/bondif/reqtest-llm-workbench/blob/9c6fdeb26e25124ac445dd2778135e8c16b0febc/REPRODUCIBILITY.md">reproduction map</a> lists the offline commands and inputs for each analysis. The saved logs use relative paths. For the original automated classification inputs, use the snapshot linked in that map. Service replay uses saved tests in an isolated container. Only generating fresh outputs requires a model endpoint.</p>
 <h2 id="supplementary-evidence-reconstruction">Supplementary evidence reconstruction<a class="headerlink" href="#supplementary-evidence-reconstruction" title="Permanent link">&para;</a></h2>
-<p>From the main source repository, verify the supplementary artifact and regenerate the numerical rows of Tables 3 through 8 and both figure sources:</p>
+<p>From the main source repository, verify the supplementary artifact and regenerate the numerical rows of Tables 3 through 8, Tables S1 through S4 and both figure sources:</p>
 <pre><code class="language-bash">python evaluation/prospective/verify_artifacts.py --out results/supplementary-evidence --check
 python evaluation/prospective/extension_analysis.py --out results/extensions/analysis.json
 python evaluation/prospective/verify_artifacts.py --out results/extensions --check
@@ -67,5 +67,5 @@ python evaluation/prospective/candidate_limits.py --out results/candidate-analys
 python evaluation/prospective/verify_artifacts.py --out results/candidate-analysis --check
 python evaluation/rebuild_paper_artifacts.py --out results/supplementary-evidence/paper-artifacts
 </code></pre>
-<p>The complete <a href="https://github.com/bondif/reqtest-llm-workbench/blob/e71891925919a583fb16f421f352940671cbff56/results/supplementary-evidence/README.md">guide</a> specifies the archived input for each table, the optional analysis dependencies, replay steps and exact Mermaid JS hash. Table 1 compares protocols qualitatively. Table 2 describes the reference decisions. Table 5 and the Qwen panel of Table 6 use candidate-analysis/summary.json. This file also records variation across calls and the weights at which prompt scores tie. Supplementary Tables S1 through S4 cover RAITG, Req2Test and original cells by model and wording. Table 8 is derived from cluster_sensitivity.json, which cluster_sensitivity.py regenerates from the prospective archive.</p><div class="page-nav"><a href="review.html">← Failure analysis</a><a href="limitations.html">Limitations →</a></div></main>
-<footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>
+<p>The complete <a href="https://github.com/bondif/reqtest-llm-workbench/blob/9c6fdeb26e25124ac445dd2778135e8c16b0febc/results/supplementary-evidence/README.md">guide</a> specifies the archived input for each table, the optional analysis dependencies, replay steps and exact Mermaid JS hash. Table 1 compares protocols qualitatively. Table 2 describes the reference decisions. Table 5 and the Qwen panel of Table 6 use candidate-analysis/summary.json. The third panel of Table 5 reads the thresholds by service and the 32 paired omissions from <code>business.threshold_sensitivity</code>. The third panel of Table 6 gets the service totals from <code>scoring-sensitivity/summary.json</code>. The candidate analysis also records variation across calls and the weights at which prompt scores tie. Supplementary Tables S1 through S4 cover RAITG, Req2Test and original cells by model and wording. Table 8 is derived from cluster_sensitivity.json, which cluster_sensitivity.py regenerates from the prospective archive.</p><div class="page-nav"><a href="review.html">← Failure analysis</a><a href="limitations.html">Limitations →</a></div></main>
+<footer>ReqTest documentation · Software version 0.2.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

@@ -3,7 +3,7 @@
 <meta name="description" content="Prompt strategies, retrieval, and inference settings"><title>Generation methods · ReqTest docs</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
 <body><a class="skip" href="#content">Skip to content</a><div class="shell">
-<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.1.0</small></span></a>
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.2.0</small></span></a>
 <label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
 <div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation"><a class="nav-link" href="index.html">Start here</a>
 <a class="nav-link" href="quickstart.html">Quick start</a>
@@ -21,7 +21,7 @@
 <a class="nav-link" href="development.html">Development</a>
 <a class="nav-link" href="limitations.html">Limitations</a></nav>
 <div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
-<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / GENERATION METHODS</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e71891925919a583fb16f421f352940671cbff56">Source revision e718919 ↗</a></header>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / GENERATION METHODS</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/9c6fdeb26e25124ac445dd2778135e8c16b0febc">Source revision 9c6fdeb ↗</a></header>
 <main id="content" class="content"><h1 id="generation-methods">Generation methods<a class="headerlink" href="#generation-methods" title="Permanent link">&para;</a></h1>
 <p>ReqTest uses existing model inference. It does not fine tune a model, alter weights, or claim a new generation algorithm. The research value lies in running named conditions on the same inputs and preserving what each condition produced. The selected strategy is recorded in every output row.</p>
 <h2 id="conditions">Conditions<a class="headerlink" href="#conditions" title="Permanent link">&para;</a></h2>
@@ -75,4 +75,4 @@
 <p>The general generation command produces a structured test specification with a generated code field. The RESTestBench adapter is a separate path that writes pytest source for a service requirement and optional OpenAPI description. The external benchmark then runs the file against the original service and requirement specific mutants. It is a mistake to read a high structural score from the first path as proof that a pytest file from the second path will execute or detect faults.</p>
 <h2 id="baseline-adaptations">Baseline adaptations<a class="headerlink" href="#baseline-adaptations" title="Permanent link">&para;</a></h2>
 <p>The FastAPI comparison adapts APITestGenie's public prompt to the local single generation protocol. It omits APITestGenie's full retrieval workflow, so it is a prompt comparison, not a complete system comparison. The RAITG comparison includes fresh prompt adaptations and published artifacts with different model provenance. Keep those distinctions in captions and summaries. The <a href="studies.html">saved studies</a> page gives the observed outcomes and protocol links.</p><div class="page-nav"><a href="data.html">← Data and artifacts</a><a href="measurement.html">Measurement →</a></div></main>
-<footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>
+<footer>ReqTest documentation · Software version 0.2.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

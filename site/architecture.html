@@ -3,7 +3,7 @@
 <meta name="description" content="Modules, data flow, and extension points"><title>Architecture · ReqTest docs</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
 <body><a class="skip" href="#content">Skip to content</a><div class="shell">
-<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.1.0</small></span></a>
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.2.0</small></span></a>
 <label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
 <div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation"><a class="nav-link" href="index.html">Start here</a>
 <a class="nav-link" href="quickstart.html">Quick start</a>
@@ -21,7 +21,7 @@
 <a class="nav-link" href="development.html">Development</a>
 <a class="nav-link" href="limitations.html">Limitations</a></nav>
 <div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
-<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / ARCHITECTURE</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e71891925919a583fb16f421f352940671cbff56">Source revision e718919 ↗</a></header>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / ARCHITECTURE</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/9c6fdeb26e25124ac445dd2778135e8c16b0febc">Source revision 9c6fdeb ↗</a></header>
 <main id="content" class="content"><h1 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h1>
 <p>ReqTest is a Python package with a standard library core. It deliberately separates the model call from data loading, prompt construction, saved artifacts, and scoring. This makes it possible to evaluate old outputs without another call and to inspect which layer produced a failure.</p>
 <pre><code class="language-text">Requirement file
@@ -112,4 +112,4 @@
 <p>New datasets can be normalized into records with <code>id</code>, <code>requirement</code>, and optional reference fields. New prompt conditions should preserve condition labels, raw outputs, and prompt digests. New benchmark adapters should expose the unchanged service gate and per requirement fault set explicitly. Avoid changing scoring denominators without a new protocol and report schema; otherwise results from different studies can appear comparable when they are not.</p>
 <h2 id="diagnostic-extension">Diagnostic extension<a class="headerlink" href="#diagnostic-extension" title="Permanent link">&para;</a></h2>
 <p>The diagnostics module inspects Python source and classifies saved pytest reports. The prospective runner pairs it with collection and execution-line tracing, frozen service variants, and per-suite JSON records. See <a href="diagnostics.html">Diagnostic protocol</a>.</p><div class="page-nav"><a href="cli.html">← Command line</a><a href="data.html">Data and artifacts →</a></div></main>
-<footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>
+<footer>ReqTest documentation · Software version 0.2.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>

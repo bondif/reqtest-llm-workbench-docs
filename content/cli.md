@@ -1,6 +1,6 @@
 # Command line
 
-The installed commands are `reqtest` and `reqtest-ui`. Run `reqtest --help` or `reqtest <command> --help` for the exact options of your installed revision. The examples below describe version 0.1.0. Commands are shown from the software repository root, so relative paths resolve there.
+The installed commands are `reqtest` and `reqtest-ui`. Run `reqtest --help` or `reqtest <command> --help` for the exact options of your installed revision. The examples below describe version 0.2.0. Commands are shown from the software repository root, so relative paths resolve there.
 
 ## Core workflow
 

@@ -12,6 +12,7 @@ import markdown
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 SITE = ROOT / "site"
+REVISION = "9c6fdeb26e25124ac445dd2778135e8c16b0febc"
 NAV = [
     ("index", "Start here", "Purpose, scope, and a route through the documentation"),
     ("quickstart", "Quick start", "Install ReqTest and inspect saved results without inference"),
@@ -59,13 +60,13 @@ def render() -> dict[str, bytes]:
 <meta name="description" content="{html.escape(summary, quote=True)}"><title>{html.escape(label)} · ReqTest docs</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
 <body><a class="skip" href="#content">Skip to content</a><div class="shell">
-<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.1.0</small></span></a>
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.2.0</small></span></a>
 <label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
 <div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation">{nav}</nav>
 <div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
-<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / {html.escape(label.upper())}</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e71891925919a583fb16f421f352940671cbff56">Source revision e718919 ↗</a></header>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / {html.escape(label.upper())}</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/{REVISION}">Source revision {REVISION[:7]} ↗</a></header>
 <main id="content" class="content">{body}<div class="page-nav">{prev_link}{next_link}</div></main>
-<footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>'''
+<footer>ReqTest documentation · Software version 0.2.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>'''
         pages[f"{slug}.html"] = document.encode("utf-8")
         plain = re.sub(r"<[^>]+>", " ", body)
         index.append({"title": label, "url": f"{slug}.html", "summary": summary,
@@ -86,11 +87,18 @@ def verify_links(pages: dict[str, bytes]) -> None:
         if not name.endswith(".html"):
             continue
         for target in hrefs.findall(payload.decode("utf-8")):
-            if target.startswith(("https://", "http://", "mailto:", "#")):
+            prefix = "https://github.com/bondif/reqtest-llm-workbench/"
+            if target.startswith((prefix+"tree/", prefix+"blob/")):
+                if target[len(prefix):].split("/")[1] != REVISION:
+                    raise ValueError(f"Wrong software revision in {name}: {target}")
+            if target.startswith(("https://", "http://", "mailto:")):
                 continue
             path = target.split("#", 1)[0]
             if path and path not in pages:
                 raise ValueError(f"Broken local link in {name}: {target}")
+            fragment = target.partition("#")[2]
+            if fragment and f'id="{fragment}"'.encode() not in pages[path or name]:
+                raise ValueError(f"Missing section in {name}: {target}")
 
 
 def main() -> None:

@@ -3,7 +3,7 @@
 <meta name="description" content="Commands and complete example workflows"><title>Command line · ReqTest docs</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
 <body><a class="skip" href="#content">Skip to content</a><div class="shell">
-<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.1.0</small></span></a>
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><strong>ReqTest</strong><small>Documentation · v0.2.0</small></span></a>
 <label class="search-label" for="site-search">Search documentation</label><input id="site-search" type="search" placeholder="Search the guide" autocomplete="off">
 <div id="search-results" class="search-results" hidden></div><nav aria-label="Documentation"><a class="nav-link" href="index.html">Start here</a>
 <a class="nav-link" href="quickstart.html">Quick start</a>
@@ -21,9 +21,9 @@
 <a class="nav-link" href="development.html">Development</a>
 <a class="nav-link" href="limitations.html">Limitations</a></nav>
 <div class="sidebar-foot">Inference only<br><a href="https://github.com/bondif/reqtest-llm-workbench">Software repository ↗</a></div></aside>
-<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / COMMAND LINE</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/e71891925919a583fb16f421f352940671cbff56">Source revision e718919 ↗</a></header>
+<div class="main-wrap"><header class="topbar"><span>PROJECT GUIDE / COMMAND LINE</span><a href="https://github.com/bondif/reqtest-llm-workbench/tree/9c6fdeb26e25124ac445dd2778135e8c16b0febc">Source revision 9c6fdeb ↗</a></header>
 <main id="content" class="content"><h1 id="command-line">Command line<a class="headerlink" href="#command-line" title="Permanent link">&para;</a></h1>
-<p>The installed commands are <code>reqtest</code> and <code>reqtest-ui</code>. Run <code>reqtest --help</code> or <code>reqtest &lt;command&gt; --help</code> for the exact options of your installed revision. The examples below describe version 0.1.0. Commands are shown from the software repository root, so relative paths resolve there.</p>
+<p>The installed commands are <code>reqtest</code> and <code>reqtest-ui</code>. Run <code>reqtest --help</code> or <code>reqtest &lt;command&gt; --help</code> for the exact options of your installed revision. The examples below describe version 0.2.0. Commands are shown from the software repository root, so relative paths resolve there.</p>
 <h2 id="core-workflow">Core workflow<a class="headerlink" href="#core-workflow" title="Permanent link">&para;</a></h2>
 <pre><code class="language-bash">reqtest inspect data/cache/req2test-demo.json --limit 4
 reqtest split path/to/requirements.jsonl --seed 42 --test-fraction 0.2 --out results/split
@@ -83,4 +83,4 @@ reqtest evaluate results/traceable.jsonl --out results/traceable.evaluation.json
 <p>Prefer the <code>GROQ_API_KEY</code> environment variable over the <code>--api-key</code> option, which can reveal a key in process listings or command history. The CLI offers a bounded inference guard for supported Groq models. Run <code>reqtest budget --help</code> to inspect its operational controls. Keep credentials out of saved artifacts and version control.</p>
 <h2 id="source-and-runtime-diagnostics">Source and runtime diagnostics<a class="headerlink" href="#source-and-runtime-diagnostics" title="Permanent link">&para;</a></h2>
 <p>Use reqtest diagnose with a source path, optional requirement ID, and a paired pytest-output log and return code. The optional strict flag on select-fallback and select-portfolio requires actual passing-test evidence. See <a href="diagnostics.html">Diagnostic protocol</a>.</p><div class="page-nav"><a href="interface.html">← Browser workbench</a><a href="architecture.html">Architecture →</a></div></main>
-<footer>ReqTest documentation · Software version 0.1.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>
+<footer>ReqTest documentation · Software version 0.2.0 · Claims reflect saved artifacts, not a general performance guarantee.</footer></div></div></body></html>
