@@ -1,6 +1,21 @@
 # Scoring decisions and new experiments
 
-The [offline analysis](https://github.com/bondif/reqtest-llm-workbench/blob/be0f249902b9a9a18e35a63413f0f1e501e4386a/results/extensions/analysis.json) retains every suite ID, score, function count and paired contrast. The original 384 suites, their two listed mutants per intent and their planned primary score remain unchanged. The [protocol](https://github.com/bondif/reqtest-llm-workbench/blob/be0f249902b9a9a18e35a63413f0f1e501e4386a/evaluation/prospective/extension.md) sets out the design assumptions for the two later experiments. The generated tests are untrusted code. Inspect them before running them and use the offline containers. Keep credentials outside the container.
+The [offline analysis](https://github.com/bondif/reqtest-llm-workbench/blob/08a52deb5fadab526e24bc48f354bb927a4e2525/results/extensions/analysis.json) retains every suite ID, score, function count and paired contrast. The original 384 suites, their two listed mutants per intent and their planned primary score remain unchanged. The [protocol](https://github.com/bondif/reqtest-llm-workbench/blob/08a52deb5fadab526e24bc48f354bb927a4e2525/evaluation/prospective/extension.md) sets out the design assumptions for the two later experiments. The generated tests are untrusted code. Inspect them before running them and use the offline containers. Keep credentials outside the container.
+
+## Which service changed winners?
+
+The [joint analysis](https://github.com/bondif/reqtest-llm-workbench/blob/08a52deb5fadab526e24bc48f354bb927a4e2525/results/scoring-sensitivity/summary.json) uses the archived generations and preserves the original strict scores. Each gap is published minus basic in percentage points. Entries for the two prompts are strict / matched detections out of the same number of planned suite and mutant pairs.
+
+| Service | Pairs per prompt | Published | Basic | Strict gap | Matched gap |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| FastAPI | 96 | 45 / 45 | 52 / 60 | −7.29 | −15.63 |
+| Flask-RESTX | 96 | 79 / 79 | 69 / 79 | +10.42 | 0.00 |
+| Warehouse | 16 | 8 / 8 | 9 / 14 | −6.25 | −37.50 |
+| Library | 16 | 8 / 8 | 0 / 11 | +50.00 | −18.75 |
+
+The gap moved toward basic on every service. Only the library changed winners. Pool within each experiment separately. The original gap changed by −9.38 points and the Qwen gap changed by −50.00. The changes are exploratory. The eight original strict contrasts form the separate Holm family.
+
+In 10,000 paired bootstrap draws with seed 34673, the published prompt led under strict scoring and trailed under matched scoring in 5,254 original draws and 9,571 Qwen draws. Ties do not count as reversals. Each draw resamples whole intents within the observed services. These counts cannot predict the outcome on an unseen project. Omitting F4 or T2 separately puts basic ahead under both rules when service weights remain equal.
 
 ## Decisions on the same artifacts
 
@@ -19,7 +34,7 @@ The paired published minus basic difference moves from +1.56 points with interva
 
 ## Fixture information
 
-FastAPI contributes 82 of the original 85 additional precise wording passes. The [96 call factorial](https://github.com/bondif/reqtest-llm-workbench/blob/be0f249902b9a9a18e35a63413f0f1e501e4386a/results/extensions/factorial/plan.json) changes just one line for the valid ID within each wording. On 48 listed pairs per cell, low detail scores 3 without and 38 with the ID. High detail scores 6 without and 43 with it. The marginal fixture difference is +75.00 points, the detail difference is +8.33 and the interaction is +4.17. The strict rule also excludes two skipped suites with exit zero. This is a four intent FastAPI experiment, distinct from the earlier probe that listed three possible IDs.
+FastAPI contributes 82 of the original 85 additional precise wording passes. The [96 call factorial](https://github.com/bondif/reqtest-llm-workbench/blob/08a52deb5fadab526e24bc48f354bb927a4e2525/results/extensions/factorial/plan.json) changes just one line for the valid ID within each wording. On 48 listed pairs per cell, low detail scores 3 without and 38 with the ID. High detail scores 6 without and 43 with it. The marginal fixture difference is +75.00 points, the detail difference is +8.33 and the interaction is +4.17. The strict rule also excludes two skipped suites with exit zero. This is a four intent FastAPI experiment, distinct from the earlier probe that listed three possible IDs.
 
 | Behavioral detail | Known identifier | Strict passes | Score |
 | --- | --- | ---: | ---: |
@@ -32,7 +47,7 @@ Paired 95% bootstrap intervals in points are [57.29, 90.63] for fixture informat
 
 ## Stateful services
 
-The [32 requirements and calibration tests](https://github.com/bondif/reqtest-llm-workbench/blob/be0f249902b9a9a18e35a63413f0f1e501e4386a/results/extensions/business/business.json) describe two authored services with synthetic identities and isolated in-memory state. Each requirement has one seeded fault. The [64 call schedule](https://github.com/bondif/reqtest-llm-workbench/blob/be0f249902b9a9a18e35a63413f0f1e501e4386a/results/extensions/business/plan.json) pairs the basic and published instructions with Qwen 3.8 27B. Both use the same schema and specified initial state. All 32 calibration tests pass and detect their assigned fault. No generated suite is repaired.
+The [32 requirements and calibration tests](https://github.com/bondif/reqtest-llm-workbench/blob/08a52deb5fadab526e24bc48f354bb927a4e2525/results/extensions/business/business.json) describe two authored services with synthetic identities and isolated in-memory state. Each requirement has one seeded fault. The [64 call schedule](https://github.com/bondif/reqtest-llm-workbench/blob/08a52deb5fadab526e24bc48f354bb927a4e2525/results/extensions/business/plan.json) pairs the basic and published instructions with Qwen 3.8 27B. Both use the same schema and specified initial state. All 32 calibration tests pass and detect their assigned fault. No generated suite is repaired.
 
 | Service | Published strict / matched | Basic strict / matched |
 | --- | ---: | ---: |
@@ -44,13 +59,19 @@ The published minus basic contrast was +21.88 points under strict scoring with a
 
 The raw matched replay records 247 passing nodes. The runtime trace excludes one node in L05 and leaves all 41 detections unchanged. L01 basic expects 200 for a loan before checkout and receives 404. Two other tests correctly detect the clock authorization fault. L13 published checks that renewal changes the due date but accepts the wrong increment. These are distinct examples of a failed suite retaining useful evidence and a passing suite missing a fault. Tests retain their original order and can share state.
 
+## What survives a fresh start?
+
+The [isolated replay](https://github.com/bondif/reqtest-llm-workbench/blob/08a52deb5fadab526e24bc48f354bb927a4e2525/results/scoring-sensitivity/README.md) reruns each node that earned extra credit by its pytest identity, preserving declared fixtures. Among 25 original nodes, 22 passed on a fresh reference service. These reproduced 28 of 31 additional detections. Among 25 Qwen nodes, 21 passed and reproduced 15 of 16 additional detections. This check only covers pairs that gained credit.
+
+In L06 earlier tests created Amy’s loans. Without them, both tests of Sam’s returns received 404 instead of the expected 403. The four L06 nodes lost reference eligibility. In L05 the missing loan GET had no response assertion. PATCH and DELETE detected the fault through a shared lookup function, even in isolation. The ability to reproduce a detection leaves the relevance of the assertion open.
+
 ## Message specificity
 
-The [additional T4 variant](https://github.com/bondif/reqtest-llm-workbench/blob/be0f249902b9a9a18e35a63413f0f1e501e4386a/results/extensions/message-probe/calibration.json) returns a generic error message and places the missing identifier in an unrelated request field. Of 48 outputs, 39 originally detected both faults and passed again. Only 11 detect the new variant. Compare [the broad predicate](https://github.com/bondif/reqtest-llm-workbench/blob/be0f249902b9a9a18e35a63413f0f1e501e4386a/results/extensions/message-probe/T4-precise-contract-20b-1.json) with [the field predicate](https://github.com/bondif/reqtest-llm-workbench/blob/be0f249902b9a9a18e35a63413f0f1e501e4386a/results/extensions/message-probe/T4-precise-published_prompt-20b-2.json). The probe was chosen after inspecting outputs. It is outside the original metric and does not estimate semantic accuracy.
+The [additional T4 variant](https://github.com/bondif/reqtest-llm-workbench/blob/08a52deb5fadab526e24bc48f354bb927a4e2525/results/extensions/message-probe/calibration.json) returns a generic error message and places the missing identifier in an unrelated request field. Of 48 outputs, 39 originally detected both faults and passed again. Only 11 detect the new variant. The precise wording required the identifier in the message, and 5 of 22 suites detected the change. The less explicit wording left the field unspecified, and 6 of 17 detected it. Compare [the broad predicate](https://github.com/bondif/reqtest-llm-workbench/blob/08a52deb5fadab526e24bc48f354bb927a4e2525/results/extensions/message-probe/T4-precise-contract-20b-1.json) with [the field predicate](https://github.com/bondif/reqtest-llm-workbench/blob/08a52deb5fadab526e24bc48f354bb927a4e2525/results/extensions/message-probe/T4-precise-published_prompt-20b-2.json). The probe was chosen after inspecting outputs. It is outside the original metric and does not estimate semantic accuracy.
 
 ## RAITG replay
 
-The [audit](https://github.com/bondif/reqtest-llm-workbench/blob/be0f249902b9a9a18e35a63413f0f1e501e4386a/results/extensions/raitg.json) records 688 fresh generation rows, source hash verification and 80 comparisons of published Task Manager inputs. Both runs used commit aede3cd. The task subset in combined.json and the standalone file contain identical records after JSON parsing. Both manifests agree on the 54 mutant identifiers and the digest of app/main.py. The older manifest also verifies the frozen mutant file. The audit checks the SHA256 of each published seed 1 input, the earlier extracted text and later reconstructed text after normalizing line endings. Every retained later file matches its reconstruction. Rejected later files were deleted by the historical scorer, so their transformed texts are reconstructed only.
+The [audit](https://github.com/bondif/reqtest-llm-workbench/blob/08a52deb5fadab526e24bc48f354bb927a4e2525/results/extensions/raitg.json) records 688 fresh generation rows, source hash verification and 80 comparisons of published Task Manager inputs. Both runs used commit aede3cd. The task subset in combined.json and the standalone file contain identical records after JSON parsing. Both manifests agree on the 54 mutant identifiers and the digest of app/main.py. The older manifest also verifies the frozen mutant file. The audit checks the SHA256 of each published seed 1 input, the earlier extracted text and later reconstructed text after normalizing line endings. Every retained later file matches its reconstruction. Rejected later files were deleted by the historical scorer, so their transformed texts are reconstructed only.
 
 | Archived outcome | GPT-OSS 20B | GPT-OSS 120B |
 | --- | ---: | ---: |
@@ -67,9 +88,9 @@ The earlier Task Manager scorer used grouped collection and excluded empty or ex
 
 For the published source arm, preprocessing changes 16 of 40 inputs. Five files lose gate credit and six gain it. Named mutant sets change for 26 requirements. R-TASK-035 has a SQLAlchemy collection error in the grouped log and gains named detections in the later run. For the published requirement arm, 11 lose and three gain gate credit. Named mutant sets change for 17 requirements. Individual IDs and mutant set differences are under `published.pairs`.
 
-The fresh pipeline joined executable fields from extracted JSON. Verifier violations led to one repair attempt on 344 of 344 earlier and 342 of 344 later calls. The later policy accepted 335 repairs when the verifier passed or its violation count did not increase. The earlier Task Manager limit was 2,500 completion tokens versus 8,000 in the later run. In each replication 333 of 344 raw files contained zero AST function definitions starting with test, including empty outputs. Module statements can execute during collection. Neither a successful parse nor a repair proves runnable pytest behavior. Multiple factors differ, so the archived comparisons remain supplementary. See [20B](https://github.com/bondif/reqtest-llm-workbench/blob/be0f249902b9a9a18e35a63413f0f1e501e4386a/results/raitg-four-service-comparison/REPORT.md) and [120B](https://github.com/bondif/reqtest-llm-workbench/blob/be0f249902b9a9a18e35a63413f0f1e501e4386a/results/raitg-four-service-120b/REPORT.md) for the historical scores. This audit supersedes descriptions assuming identical single file validation across every arm.
+The fresh pipeline joined executable fields from extracted JSON. Verifier violations led to one repair attempt on 344 of 344 earlier and 342 of 344 later calls. The later policy accepted 335 repairs when the verifier passed or its violation count did not increase. The earlier Task Manager limit was 2,500 completion tokens versus 8,000 in the later run. In each replication 333 of 344 raw files contained zero AST function definitions starting with test, including empty outputs. Module statements can execute during collection. Neither a successful parse nor a repair proves runnable pytest behavior. Multiple factors differ, so the archived comparisons remain supplementary. See [20B](https://github.com/bondif/reqtest-llm-workbench/blob/08a52deb5fadab526e24bc48f354bb927a4e2525/results/raitg-four-service-comparison/REPORT.md) and [120B](https://github.com/bondif/reqtest-llm-workbench/blob/08a52deb5fadab526e24bc48f354bb927a4e2525/results/raitg-four-service-120b/REPORT.md) for the historical scores. This audit supersedes descriptions assuming identical single file validation across every arm.
 
 
 ## Replay
 
-Use the [extension guide](https://github.com/bondif/reqtest-llm-workbench/blob/be0f249902b9a9a18e35a63413f0f1e501e4386a/results/extensions/README.md) for commands, the pinned RAITG checkout and the [offline verification steps](development.md).
+Use the [extension guide](https://github.com/bondif/reqtest-llm-workbench/blob/08a52deb5fadab526e24bc48f354bb927a4e2525/results/extensions/README.md) for commands, the pinned RAITG checkout and the [offline verification steps](development.md).

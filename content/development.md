@@ -61,7 +61,9 @@ From the main source repository, verify the supplementary artifact and regenerat
 python evaluation/prospective/verify_artifacts.py --out results/supplementary-evidence --check
 python evaluation/prospective/extension_analysis.py --out results/extensions/analysis.json
 python evaluation/prospective/verify_artifacts.py --out results/extensions --check
+python evaluation/prospective/scoring_sensitivity.py --out results/scoring-sensitivity/summary.json
+python evaluation/prospective/verify_artifacts.py --out results/scoring-sensitivity --check
 python evaluation/rebuild_paper_artifacts.py --out results/supplementary-evidence/paper-artifacts
 ~~~
 
-The complete [guide](https://github.com/bondif/reqtest-llm-workbench/blob/be0f249902b9a9a18e35a63413f0f1e501e4386a/results/supplementary-evidence/README.md) specifies the archived input for each table, the optional analysis dependencies, replay steps and exact Mermaid JS hash. Table 1 compares protocols qualitatively. Table 8 is derived from cluster_sensitivity.json, which cluster_sensitivity.py regenerates from the prospective archive.
+The complete [guide](https://github.com/bondif/reqtest-llm-workbench/blob/08a52deb5fadab526e24bc48f354bb927a4e2525/results/supplementary-evidence/README.md) specifies the archived input for each table, the optional analysis dependencies, replay steps and exact Mermaid JS hash. Table 1 compares protocols qualitatively. Table 8 is derived from cluster_sensitivity.json, which cluster_sensitivity.py regenerates from the prospective archive.
